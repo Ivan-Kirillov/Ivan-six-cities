@@ -1,7 +1,7 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import App from './app';
-import { Setting } from './const';
+import App from './app/app';
+import { Setting } from './mock';
 
 const root = ReactDOM.createRoot(
   document.getElementById('root') as HTMLElement
@@ -9,6 +9,6 @@ const root = ReactDOM.createRoot(
 
 root.render(
   <React.StrictMode>
-    <App offersCount = {Setting.OffersCount}/>
+    <App offersCount={Setting.OffersCount}/>
   </React.StrictMode>
 );

@@ -1,4 +1,4 @@
-import MainScreen from './main-screen';
+import MainScreen from '../main-screen/main-screen';
 type AppProps = {
   offersCount: number;
 }
