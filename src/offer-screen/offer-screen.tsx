@@ -29,7 +29,6 @@ function OfferScreen(): JSX.Element {
           </div>
         </div>
       </header>
-
       <main className="page__main page__main--offer"></main>
       <section className="offer">
         <div className="offer__gallery-container container">
