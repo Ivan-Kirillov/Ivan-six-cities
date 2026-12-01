@@ -222,7 +222,6 @@ function OfferScreen(): JSX.Element {
         <section className="offer__map map"></section>
       </section>
     </div>
-
   );
 }
 
