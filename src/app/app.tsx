@@ -4,6 +4,7 @@ import MainScreen from '../main-screen/main-screen';
 import FavouritesScreen from '../favourites-screen/favourites-screen';
 import LoginScreen from '../login-screen/login-screen';
 import OfferScreen from '../offer-screen/offer-screen';
+import NotFoundScreen from '../not-found-screen/not-found-screen';
 // import OfferNotLoggedScreen from '../offer-screen/offer-not-logged-screen'; ! будет добавлен в дальнейшем
 
 type AppProps = {
@@ -29,6 +30,10 @@ function App({offersCount}: AppProps): JSX.Element {
         <Route
           path={AppRoute.Favorites}
           element={<FavouritesScreen />}
+        />
+        <Route
+          path="*"
+          element={<NotFoundScreen />}
         />
       </Routes>
     </BrowserRouter>
