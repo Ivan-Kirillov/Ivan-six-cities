@@ -1,9 +1,13 @@
+import {Helmet} from 'react-helmet-async';
 import {Fragment} from 'react';
 import {Link} from 'react-router-dom';
 
 function NotFoundScreen(): JSX.Element {
   return (
     <Fragment>
+      <Helmet>
+        <title>Шесть городов. Страница не найдена</title>
+      </Helmet>
       <h1>
         404.
         <br />

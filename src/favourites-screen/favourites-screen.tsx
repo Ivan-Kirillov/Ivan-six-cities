@@ -1,8 +1,12 @@
+import {Helmet} from 'react-helmet-async';
 import FullHeader from '../header/full-header';
 
 function FavouritesScreen(): JSX.Element {
   return (
     <div className="page">
+      <Helmet>
+        <title>Шесть городов. Избранные предложения</title>
+      </Helmet>
       <FullHeader/>
       <main className="page__main page__main--favorites">
         <div className="page__favorites-container container">

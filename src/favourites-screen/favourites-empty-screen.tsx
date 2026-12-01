@@ -1,8 +1,12 @@
+import {Helmet} from 'react-helmet-async';
 import FullHeader from '../header/full-header';
 
 function FavouritesEmptyScreen(): JSX.Element {
   return (
     <div className="page page--favorites-empty">
+      <Helmet>
+        <title>Шесть городов. Избранных предложений нет</title>
+      </Helmet>
       <FullHeader/>
       <main className="page__main page__main--favorites page__main--favorites-empty">
         <div className="page__favorites-container container">

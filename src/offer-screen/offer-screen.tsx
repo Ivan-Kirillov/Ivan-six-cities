@@ -1,8 +1,12 @@
+import {Helmet} from 'react-helmet-async';
 import FullHeader from '../header/full-header';
 
 function OfferScreen(): JSX.Element {
   return (
     <div className="page">
+      <Helmet>
+        <title>Шесть городов. Выбирайте предложения тщательно</title>
+      </Helmet>
       <FullHeader />
       <main className="page__main page__main--offer"></main>
       <section className="offer">

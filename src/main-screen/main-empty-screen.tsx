@@ -1,8 +1,12 @@
+import {Helmet} from 'react-helmet-async';
 import FullHeader from '../header/full-header';
 
 function MainEmptyScreen(): JSX.Element {
   return (
     <div className="page page--gray page--main">
+      <Helmet>
+        <title>Шесть городов. Нет мест где можно остановиться</title>
+      </Helmet>
       <FullHeader />
       <main className="page__main page__main--index page__main--index-empty">
         <h1 className="visually-hidden">Cities</h1>

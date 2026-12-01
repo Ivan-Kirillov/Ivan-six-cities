@@ -1,8 +1,12 @@
+import {Helmet} from 'react-helmet-async';
 import HeaderNotLogged from '../header/header-not-logged';
 
 function OfferNotLoggedScreen(): JSX.Element {
   return (
     <div className="page">
+      <Helmet>
+        <title>Шесть городов. Прежде чем выбирать предложения, сначала зарегистрируйтесь</title>
+      </Helmet>
       <HeaderNotLogged />
       <main className="page__main page__main--offer">
         <section className="offer">

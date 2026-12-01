@@ -1,3 +1,4 @@
+import {Helmet} from 'react-helmet-async';
 import MainCard from './main-card';
 import FullHeader from '../header/full-header';
 
@@ -8,6 +9,9 @@ type MainProps = {
 function MainScreen({offersCount}: MainProps): JSX.Element {
   return (
     <div className="page page--gray page--main">
+      <Helmet>
+        <title>Шесть городов. Главная стараница</title>
+      </Helmet>
       <FullHeader/>
       <main className="page__main page__main--index">
         <h1 className="visually-hidden">Cities</h1>
