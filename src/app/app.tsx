@@ -1,11 +1,11 @@
 import {Route, BrowserRouter, Routes} from 'react-router-dom';
-import { AppRoute } from '../const';
+import { AppRoute, AuthorizationStatus } from '../const';
 import MainScreen from '../main-screen/main-screen';
 import FavouritesScreen from '../favourites-screen/favourites-screen';
 import LoginScreen from '../login-screen/login-screen';
 import OfferScreen from '../offer-screen/offer-screen';
 import NotFoundScreen from '../not-found-screen/not-found-screen';
-// import OfferNotLoggedScreen from '../offer-screen/offer-not-logged-screen'; ! будет добавлен в дальнейшем
+import OfferNotLoggedScreen from '../offer-screen/offer-not-logged-screen';
 
 type AppProps = {
   offersCount: number;
@@ -24,8 +24,12 @@ function App({offersCount}: AppProps): JSX.Element {
           element={<LoginScreen />}
         />
         <Route
-          path={AppRoute.Offer}
+          path={AppRoute.Offer + AuthorizationStatus.Auth}
           element={<OfferScreen />}
+        />
+        <Route
+          path={AppRoute.Offer + AuthorizationStatus.NoAuth}
+          element={<OfferNotLoggedScreen />}
         />
         <Route
           path={AppRoute.Favorites}
