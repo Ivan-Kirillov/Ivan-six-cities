@@ -1,6 +1,6 @@
 export enum AppRoute {
   Login = '/login',
-  Offer = '/offer:',
+  Offer = '/offer:id',
   Favorites = '/favorites',
   Root = '/',
 }

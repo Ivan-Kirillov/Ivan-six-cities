@@ -1,5 +1,5 @@
 import {Helmet} from 'react-helmet-async';
-import HeaderLogin from '../header/header-login';
+import Header from '../header/header';
 
 function LoginScreen(): JSX.Element {
   return (
@@ -7,7 +7,7 @@ function LoginScreen(): JSX.Element {
       <Helmet>
         <title>Шесть городов. Войти на свою страницу или зарегистрируйтесь</title>
       </Helmet>
-      <HeaderLogin />
+      <Header isLogin/>
       <main className="page__main page__main--login">
         <div className="page__login-container container">
           <section className="login">

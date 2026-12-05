@@ -1,3 +1,3 @@
 export const Setting = {
-  OffersCount: 312
+  offersCount: 312
 };

@@ -1,19 +1,15 @@
 import {Route, BrowserRouter, Routes} from 'react-router-dom';
 import { AppRoute, AuthorizationStatus } from '../const';
 import {HelmetProvider} from 'react-helmet-async';
+import { AppProps } from '../util/util-types';
 import MainScreen from '../main-screen/main-screen';
 import FavouritesScreen from '../favourites-screen/favourites-screen';
 import LoginScreen from '../login-screen/login-screen';
 import OfferScreen from '../offer-screen/offer-screen';
 import NotFoundScreen from '../not-found-screen/not-found-screen';
-import OfferNotLoggedScreen from '../offer-screen/offer-not-logged-screen';
 import PrivateRoute from '../private-route/private-route';
 
-type AppProps = {
-  offersCount: number;
-}
-
-function App({offersCount}: AppProps): JSX.Element {
+function App({offersCount, isLogged, hasFavoritesOffers}: AppProps): JSX.Element {
   return (
     <HelmetProvider>
       <BrowserRouter>
@@ -27,12 +23,8 @@ function App({offersCount}: AppProps): JSX.Element {
             element={<LoginScreen />}
           />
           <Route
-            path={AppRoute.Offer + AuthorizationStatus.Auth}
-            element={<OfferScreen />}
-          />
-          <Route
-            path={AppRoute.Offer + AuthorizationStatus.NoAuth}
-            element={<OfferNotLoggedScreen />}
+            path={AppRoute.Offer}
+            element={<OfferScreen isLogged={isLogged}/>}
           />
           <Route
             path={AppRoute.Favorites}
@@ -40,7 +32,7 @@ function App({offersCount}: AppProps): JSX.Element {
               <PrivateRoute
                 authorizationStatus={AuthorizationStatus.NoAuth}
               >
-                <FavouritesScreen />
+                <FavouritesScreen hasFavoritesOffers={hasFavoritesOffers}/>
               </PrivateRoute>
             }
           />
