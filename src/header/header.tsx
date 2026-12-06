@@ -14,7 +14,7 @@ function Header({isLogin = false, isLogged = true}: HeaderProps): JSX.Element {
             <Link className="header__logo-link" to="/">
               <img className="header__logo" src="img/logo.svg" alt="6 cities logo" width="81" height="41"/>
             </Link>
-          </div> {isLogin ? '' :
+          </div> {isLogin ? null :
             <nav className="header__nav">
               <ul className="header__nav-list">
                 {isLogged ?

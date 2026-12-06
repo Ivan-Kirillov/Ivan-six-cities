@@ -174,7 +174,7 @@ function OfferScreen({isLogged}: OfferProps): JSX.Element {
                     </div>
                   </li>
                 </ul>
-                {isLogged ? <OfferScreenForm /> : ''}
+                {isLogged && <OfferScreenForm />}
               </section>
             </div>
           </div>

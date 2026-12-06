@@ -30,7 +30,7 @@ function App({offersCount, isLogged, hasFavoritesOffers}: AppProps): JSX.Element
             path={AppRoute.Favorites}
             element={
               <PrivateRoute
-                authorizationStatus={AuthorizationStatus.NoAuth}
+                authorizationStatus={AuthorizationStatus.Auth}
               >
                 <FavouritesScreen hasFavoritesOffers={hasFavoritesOffers}/>
               </PrivateRoute>
