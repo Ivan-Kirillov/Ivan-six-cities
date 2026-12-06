@@ -1,22 +1,23 @@
-import {Route, BrowserRouter, Routes} from 'react-router-dom';
+import { Route, BrowserRouter, Routes } from 'react-router-dom';
 import { AppRoute, AuthorizationStatus } from '../const';
-import {HelmetProvider} from 'react-helmet-async';
-import { AppProps } from '../util/util-types';
+import { HelmetProvider } from 'react-helmet-async';
+import { AppProps } from '../types/types-components';
+import { TDataCards } from '../types/types-mock';
 import MainScreen from '../main-screen/main-screen';
 import FavouritesScreen from '../favourites-screen/favourites-screen';
 import LoginScreen from '../login-screen/login-screen';
-import OfferScreen from '../offer-screen/offer-screen';
+import OffersScreen from '../offers-screen/offers-screen';
 import NotFoundScreen from '../not-found-screen/not-found-screen';
 import PrivateRoute from '../private-route/private-route';
 
-function App({offersCount, isLogged, hasFavoritesOffers}: AppProps): JSX.Element {
+function App({ offersCount, dataCards, isLogged, hasFavoritesOffers }: AppProps & TDataCards): JSX.Element {
   return (
     <HelmetProvider>
       <BrowserRouter>
         <Routes>
           <Route
             path={AppRoute.Root}
-            element={<MainScreen offersCount={offersCount}/>}
+            element={<MainScreen offersCount={offersCount} dataCards={dataCards} />}
           />
           <Route
             path={AppRoute.Login}
@@ -24,7 +25,7 @@ function App({offersCount, isLogged, hasFavoritesOffers}: AppProps): JSX.Element
           />
           <Route
             path={AppRoute.Offer}
-            element={<OfferScreen isLogged={isLogged}/>}
+            element={<OffersScreen isLogged={isLogged} dataCards={dataCards} />}
           />
           <Route
             path={AppRoute.Favorites}
@@ -32,7 +33,7 @@ function App({offersCount, isLogged, hasFavoritesOffers}: AppProps): JSX.Element
               <PrivateRoute
                 authorizationStatus={AuthorizationStatus.Auth}
               >
-                <FavouritesScreen hasFavoritesOffers={hasFavoritesOffers}/>
+                <FavouritesScreen hasFavoritesOffers={hasFavoritesOffers} dataCards={dataCards} />
               </PrivateRoute>
             }
           />

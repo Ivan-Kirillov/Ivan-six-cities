@@ -10,3 +10,24 @@ export enum AuthorizationStatus {
   NoAuth = 'NO_AUTH',
   Unknown = 'UNKNOWN',
 }
+
+export const rating = [{
+  starsCount: 5,
+  starsDescriprion: 'perfect'
+},
+{
+  starsCount: 4,
+  starsDescriprion: 'good'
+},
+{
+  starsCount: 3,
+  starsDescriprion: 'not bad'
+},
+{
+  starsCount: 2,
+  starsDescriprion: 'badly'
+},
+{
+  starsCount: 1,
+  starsDescriprion: 'terribly'
+}];

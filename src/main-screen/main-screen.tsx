@@ -1,17 +1,18 @@
 import { Link } from 'react-router-dom';
-import {Helmet} from 'react-helmet-async';
-import { MainProps } from '../util/util-types';
+import { Helmet } from 'react-helmet-async';
+import { MainProps } from '../types/types-components';
+import { TDataCards } from '../types/types-mock';
 import MainScreenCities from './main-srceen-cities';
 import MainScreenEmptyCities from './main-screen-empty-cities';
 import Header from '../header/header';
 
-function MainScreen({offersCount = 0}: MainProps): JSX.Element {
+function MainScreen({ offersCount = 0, dataCards }: MainProps & TDataCards): JSX.Element {
   return (
     <div className="page page--gray page--main">
       <Helmet>
         <title>Шесть городов. Главная стараница</title>
       </Helmet>
-      <Header/>
+      <Header />
       <main className="page__main page__main--index">
         <h1 className="visually-hidden">Cities</h1>
         <div className="tabs">
@@ -51,7 +52,7 @@ function MainScreen({offersCount = 0}: MainProps): JSX.Element {
           </section>
         </div>
         <div className="cities">
-          {offersCount ? <MainScreenCities /> : <MainScreenEmptyCities />}
+          {offersCount ? <MainScreenCities dataCards={dataCards}/> : <MainScreenEmptyCities />}
         </div>
       </main>
     </div>

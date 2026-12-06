@@ -1,7 +1,8 @@
-import MainScreenCard from './main-screen-card';
-import { MainProps } from '../util/util-types';
+import { MainProps } from '../types/types-components';
+import { TDataCards } from '../types/types-mock';
+import MainScreenCards from './main-screen-cards';
 
-function MainScreenCities({offersCount}: MainProps): JSX.Element {
+function MainScreenCities({ offersCount, dataCards }: MainProps & TDataCards): JSX.Element {
   return (
     <div className="cities__places-container container">
       <section className="cities__places places">
@@ -10,7 +11,7 @@ function MainScreenCities({offersCount}: MainProps): JSX.Element {
         <form className="places__sorting" action="#" method="get">
           <span className="places__sorting-caption">Sort by</span>
           <span className="places__sorting-type" tabIndex={0}>
-                  Popular
+            Popular
             <svg className="places__sorting-arrow" width="7" height="4">
               <use xlinkHref="#icon-arrow-select"></use>
             </svg>
@@ -23,11 +24,7 @@ function MainScreenCities({offersCount}: MainProps): JSX.Element {
           </ul>
         </form>
         <div className="cities__places-list places__list tabs__content">
-          <MainScreenCard/>
-          <MainScreenCard/>
-          <MainScreenCard/>
-          <MainScreenCard/>
-          <MainScreenCard/>
+          <MainScreenCards dataCards={dataCards}/>
         </div>
       </section>
       <div className="cities__right-section">
