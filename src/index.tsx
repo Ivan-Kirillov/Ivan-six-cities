@@ -9,6 +9,6 @@ const root = ReactDOM.createRoot(
 
 root.render(
   <React.StrictMode>
-    <App offersCount={Setting.offersCount} dataCards={DataCards} isLogged hasFavoritesOffers />
+    <App offersCount={Setting.offersCount} dataCards={DataCards} isAuth hasFavoritesOffers />
   </React.StrictMode>
 );

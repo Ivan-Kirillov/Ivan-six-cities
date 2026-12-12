@@ -1,8 +1,8 @@
-import { MainProps } from '../types/types-components';
-import { TDataCards } from '../types/types-mock';
+import type { TMainProps } from '../types/types-components';
+import type { TDataCards } from '../types/types-mock';
 import MainScreenCards from './main-screen-cards';
 
-function MainScreenCities({ offersCount, dataCards }: MainProps & TDataCards): JSX.Element {
+function MainScreenCities({ offersCount, dataCards }: TMainProps & TDataCards): JSX.Element {
   return (
     <div className="cities__places-container container">
       <section className="cities__places places">
@@ -24,7 +24,7 @@ function MainScreenCities({ offersCount, dataCards }: MainProps & TDataCards): J
           </ul>
         </form>
         <div className="cities__places-list places__list tabs__content">
-          <MainScreenCards dataCards={dataCards}/>
+          <MainScreenCards dataCards={dataCards} />
         </div>
       </section>
       <div className="cities__right-section">

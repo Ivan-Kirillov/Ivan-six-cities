@@ -1,63 +1,31 @@
 import { Helmet } from 'react-helmet-async';
-import { OfferProps } from '../types/types-components';
-import { TDataCards } from '../types/types-mock';
+import type { TOfferProps } from '../types/types-components';
+import type { TDataCards } from '../types/types-mock';
+import { SrcImage, offerInsideDescriptions } from '../mock/offers';
 import Header from '../header/header';
 import OffersScreenForm from './offers-screen-form';
 import OffersScreenCards from './offers-screen-cards';
 
-function OffersScreen({ isLogged, dataCards }: OfferProps & TDataCards): JSX.Element {
+function OffersScreen({ isAuth, dataCards }: TOfferProps & TDataCards): JSX.Element {
   return (
     <div className="page">
       <Helmet>
         <title>Шесть городов. Предложения</title>
       </Helmet>
-      {isLogged ? <Header /> : <Header isLogged={false} />}
+      {isAuth ? <Header /> : <Header isAuth={false} />}
       <main className="page__main page__main--offer">
         <section className="offer">
           <div className="offer__gallery-container container">
             <div className="offer__gallery">
-              <div className="offer__image-wrapper">
-                <img
-                  className="offer__image"
-                  src="img/room.jpg"
-                  alt="Photo studio"
-                />
-              </div>
-              <div className="offer__image-wrapper">
-                <img
-                  className="offer__image"
-                  src="img/apartment-01.jpg"
-                  alt="Photo studio"
-                />
-              </div>
-              <div className="offer__image-wrapper">
-                <img
-                  className="offer__image"
-                  src="img/apartment-02.jpg"
-                  alt="Photo studio"
-                />
-              </div>
-              <div className="offer__image-wrapper">
-                <img
-                  className="offer__image"
-                  src="img/apartment-03.jpg"
-                  alt="Photo studio"
-                />
-              </div>
-              <div className="offer__image-wrapper">
-                <img
-                  className="offer__image"
-                  src="img/studio-01.jpg"
-                  alt="Photo studio"
-                />
-              </div>
-              <div className="offer__image-wrapper">
-                <img
-                  className="offer__image"
-                  src="img/apartment-01.jpg"
-                  alt="Photo studio"
-                />
-              </div>
+              {Object.entries(SrcImage).map(([key, value]) => (
+                <div key={key} className="offer__image-wrapper">
+                  <img
+                    className="offer__image"
+                    src={value}
+                    alt={key}
+                  />
+                </div>
+              ))}
             </div>
           </div>
           <div className="offer__container container">
@@ -99,16 +67,9 @@ function OffersScreen({ isLogged, dataCards }: OfferProps & TDataCards): JSX.Ele
               <div className="offer__inside">
                 <h2 className="offer__inside-title">What&apos;s inside</h2>
                 <ul className="offer__inside-list">
-                  <li className="offer__inside-item">Wi-Fi</li>
-                  <li className="offer__inside-item">Washing machine</li>
-                  <li className="offer__inside-item">Towels</li>
-                  <li className="offer__inside-item">Heating</li>
-                  <li className="offer__inside-item">Coffee machine</li>
-                  <li className="offer__inside-item">Baby seat</li>
-                  <li className="offer__inside-item">Kitchen</li>
-                  <li className="offer__inside-item">Dishwasher</li>
-                  <li className="offer__inside-item">Cabel TV</li>
-                  <li className="offer__inside-item">Fridge</li>
+                  {offerInsideDescriptions.map((value) => (
+                    <li key={value} className="offer__inside-item">{value}</li>
+                  ))}
                 </ul>
               </div>
               <div className="offer__host">
@@ -175,7 +136,7 @@ function OffersScreen({ isLogged, dataCards }: OfferProps & TDataCards): JSX.Ele
                     </div>
                   </li>
                 </ul>
-                {isLogged && <OffersScreenForm />}
+                {isAuth && <OffersScreenForm />}
               </section>
             </div>
           </div>

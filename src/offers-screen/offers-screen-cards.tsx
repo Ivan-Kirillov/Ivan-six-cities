@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
-import { TDataCards } from '../types/types-mock';
+import type { TDataCards } from '../types/types-mock';
+import { AppRoute } from '../const';
 
 function OffersScreenCards({ dataCards }: TDataCards): JSX.Element {
   return (
@@ -10,7 +11,7 @@ function OffersScreenCards({ dataCards }: TDataCards): JSX.Element {
             <span>Premium</span>
           </div>
           <div className="near-places__image-wrapper place-card__image-wrapper">
-            <Link to="/offer:id">
+            <Link to={AppRoute.Offer}>
               <img
                 className="place-card__image"
                 src={src}
@@ -47,7 +48,7 @@ function OffersScreenCards({ dataCards }: TDataCards): JSX.Element {
               </div>
             </div>
             <h2 className="place-card__name">
-              <Link to="/offer:id">{description}</Link>
+              <Link to={AppRoute.Offer}>{description}</Link>
             </h2>
             <p className="place-card__type">{type}</p>
           </div>

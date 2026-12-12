@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
-import { TDataCards } from '../types/types-mock';
+import type { TDataCards } from '../types/types-mock';
+import { AppRoute } from '../const';
 
 function FavoritesScreenCards({ dataCards }: TDataCards): JSX.Element {
   return (
@@ -7,7 +8,7 @@ function FavoritesScreenCards({ dataCards }: TDataCards): JSX.Element {
       {dataCards.map(({src, price, description, type, id }) => (
         <article key={id} className="favorites__card place-card">
           <div className="favorites__image-wrapper place-card__image-wrapper">
-            <Link to="/offer:id">
+            <Link to={AppRoute.Offer}>
               <img className="place-card__image" src={src} width="150" height="110" alt="Place image"/>
             </Link>
           </div>
@@ -31,7 +32,7 @@ function FavoritesScreenCards({ dataCards }: TDataCards): JSX.Element {
               </div>
             </div>
             <h2 className="place-card__name">
-              <Link to="/offer:id">{description}</Link>
+              <Link to={AppRoute.Offer}>{description}</Link>
             </h2>
             <p className="place-card__type">{type}</p>
           </div>

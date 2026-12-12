@@ -1,12 +1,12 @@
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
-import { MainProps } from '../types/types-components';
-import { TDataCards } from '../types/types-mock';
+import type { TMainProps } from '../types/types-components';
+import type { TDataCards } from '../types/types-mock';
 import MainScreenCities from './main-srceen-cities';
 import MainScreenEmptyCities from './main-screen-empty-cities';
 import Header from '../header/header';
 
-function MainScreen({ offersCount = 0, dataCards }: MainProps & TDataCards): JSX.Element {
+function MainScreen({ offersCount = 0, dataCards }: TMainProps & TDataCards): JSX.Element {
   return (
     <div className="page page--gray page--main">
       <Helmet>
@@ -52,7 +52,7 @@ function MainScreen({ offersCount = 0, dataCards }: MainProps & TDataCards): JSX
           </section>
         </div>
         <div className="cities">
-          {offersCount ? <MainScreenCities dataCards={dataCards}/> : <MainScreenEmptyCities />}
+          {offersCount ? <MainScreenCities dataCards={dataCards} /> : <MainScreenEmptyCities />}
         </div>
       </main>
     </div>

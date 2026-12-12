@@ -1,5 +1,5 @@
 import { Helmet } from 'react-helmet-async';
-import { TDataCards } from '../types/types-mock';
+import type { TDataCards } from '../types/types-mock';
 import Header from '../header/header';
 import FavoritesScreenCards from './favorites-screen-cards';
 
