@@ -1,4 +1,4 @@
-export const reviews = [{
+export const REVIEWS = [{
   id: 1,
   src: 'img/avatar-angelina.jpg',
   name: 'Ivan',

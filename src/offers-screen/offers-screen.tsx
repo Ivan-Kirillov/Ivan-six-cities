@@ -1,16 +1,20 @@
 import { useState } from 'react';
-import type { TOfferProps } from '../types/types-components';
-import type { TDataCards, TPointsCity, Point } from '../types/types-mock';
 import { Helmet } from 'react-helmet-async';
+import type { TIsAuth } from '../types/types-components';
+import type { TDataCards, TPointsCity, TPoint } from '../types/types-mock';
+import type { TReviews } from '../types/types-mock';
 import { SrcImage, offerInsideDescriptions } from '../mock/offers';
+import { OFFERS_PAGE_MAP, OFFERS_CARDS_CLASSNAME, MAX_NEAR_OFFERS } from '../const';
 import Header from '../header/header';
 import OffersScreenForm from './offers-screen-form';
-import OffersScreenCards from './offers-screen-cards';
+import Cards from '../cards/cards';
 import OfferScreenReviewsList from './offer-screen-reviews-list';
-import MapOffers from '../map/map-offers';
+import Map from '../map/map';
 
-function OffersScreen({ isAuth, dataCards, points, city }: TOfferProps & TDataCards & TPointsCity): JSX.Element {
-  const [selectedPoint, setSelectedPoint] = useState<Point | undefined>(
+type TOffersProps = TIsAuth & TDataCards & TPointsCity & TReviews;
+
+function OffersScreen({ isAuth, dataCards, points, city, reviews }: TOffersProps): JSX.Element {
+  const [selectedPoint, setSelectedPoint] = useState<TPoint | undefined>(
     undefined
   );
 
@@ -113,19 +117,32 @@ function OffersScreen({ isAuth, dataCards, points, city }: TOfferProps & TDataCa
                 </div>
               </div>
               <section className="offer__reviews reviews">
-                <OfferScreenReviewsList />
+                <OfferScreenReviewsList reviews={reviews} />
                 {isAuth && <OffersScreenForm />}
               </section>
             </div>
           </div>
-          <MapOffers city={city} points={points} selectedPoint={selectedPoint}/>
+          <Map
+            city={city}
+            points={points}
+            selectedPoint={selectedPoint}
+            className={OFFERS_PAGE_MAP}
+          />
         </section>
         <div className="container">
           <section className="near-places places">
             <h2 className="near-places__title">
               Other places in the neighbourhood
             </h2>
-            <OffersScreenCards dataCards={dataCards} points={points} onListItemHover={handleListItemHover} />
+            <div className="near-places__list places__list">
+              <Cards
+                dataCards={dataCards}
+                points={points}
+                onListItemHover={handleListItemHover}
+                className={OFFERS_CARDS_CLASSNAME}
+                maxOffers={MAX_NEAR_OFFERS}
+              />
+            </div>
           </section>
         </div>
       </main>

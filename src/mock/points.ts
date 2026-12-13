@@ -1,6 +1,4 @@
-import { TPoints } from '../types/types-mock';
-
-export const POINTS: TPoints = [
+export const POINTS = [
   {
     title: 'Место в Амстердаме 1',
     lat: 52.3909553943508,

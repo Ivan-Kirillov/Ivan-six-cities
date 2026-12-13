@@ -1,6 +1,6 @@
-import { reviews } from '../mock/reviews';
+import { TReviews } from '../types/types-mock';
 
-function OfferScreenReviewsList(): JSX.Element {
+function OfferScreenReviewsList({reviews} : TReviews): JSX.Element {
   return (
     <ul className="reviews__list">
       <h2 className="reviews__title">

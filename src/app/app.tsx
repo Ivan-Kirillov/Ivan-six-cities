@@ -1,8 +1,8 @@
 import { Route, BrowserRouter, Routes } from 'react-router-dom';
 import { AppRoute, AuthorizationStatus } from '../const';
 import { HelmetProvider } from 'react-helmet-async';
-import { AppProps } from '../types/types-components';
-import type { TDataCards, TPointsCity } from '../types/types-mock';
+import { TAppProps } from '../types/types-components';
+import type { TDataCards, TPointsCity, TReviews } from '../types/types-mock';
 import MainScreen from '../main-screen/main-screen';
 import FavouritesScreen from '../favourites-screen/favourites-screen';
 import LoginScreen from '../login-screen/login-screen';
@@ -10,7 +10,7 @@ import OffersScreen from '../offers-screen/offers-screen';
 import NotFoundScreen from '../not-found-screen/not-found-screen';
 import PrivateRoute from '../private-route/private-route';
 
-function App({ offersCount, dataCards, isAuth, hasFavoritesOffers, points, city }: AppProps & TDataCards & TPointsCity): JSX.Element {
+function App({ offersCount, dataCards, isAuth, hasFavoritesOffers, points, city, reviews }: TAppProps & TDataCards & TPointsCity & TReviews): JSX.Element {
   return (
     <HelmetProvider>
       <BrowserRouter>
@@ -38,6 +38,7 @@ function App({ offersCount, dataCards, isAuth, hasFavoritesOffers, points, city 
                 dataCards={dataCards}
                 points={points}
                 city={city}
+                reviews={reviews}
               />
             }
           />

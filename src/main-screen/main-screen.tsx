@@ -1,12 +1,14 @@
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
-import type { TMainProps } from '../types/types-components';
-import type { TDataCards, TPointsCity} from '../types/types-mock';
+import type { TOffersCount } from '../types/types-components';
+import type { TDataCards, TPointsCity } from '../types/types-mock';
 import MainScreenCities from './main-srceen-cities';
 import MainScreenEmptyCities from './main-screen-empty-cities';
 import Header from '../header/header';
 
-function MainScreen({ offersCount = 0, dataCards, points, city }: TMainProps & TDataCards & TPointsCity): JSX.Element {
+type TMainProps = TOffersCount & TDataCards & TPointsCity;
+
+function MainScreen({ offersCount = 0, dataCards, points, city }: TMainProps): JSX.Element {
   return (
     <div className="page page--gray page--main">
       <Helmet>

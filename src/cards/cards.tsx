@@ -3,31 +3,35 @@ import { MouseEvent } from 'react';
 import type { TDataCards, TPoints } from '../types/types-mock';
 import { AppRoute } from '../const';
 
-type ListProps = {
+type TListProps = {
   points: TPoints;
   onListItemHover: (listItemName: string) => void;
+  className: string;
+  maxOffers?: number;
 };
 
-function OffersScreenCards({ dataCards, points, onListItemHover }: TDataCards & ListProps): JSX.Element {
+function Cards({ dataCards, points, onListItemHover, className, maxOffers }: TDataCards & TListProps): JSX.Element {
   const handleListItemHover = (event: MouseEvent<HTMLLIElement>) => {
     event.preventDefault();
-    onListItemHover(event.currentTarget.title);
+    onListItemHover(event.currentTarget.id);
   };
 
+  const maxOffersCount = maxOffers ? maxOffers : (dataCards.length);
+
   return (
-    <div className="near-places__list places__list">
+    <>
       {dataCards.map(({src, price, description, type, id }, index) => (
-        index < 3 &&
+        index < maxOffersCount &&
         <article
           key={id}
-          className="near-places__card place-card"
+          className={`${className}__card place-card`}
           onMouseEnter={handleListItemHover}
-          title={points[index].title}
+          id={points[index].title}
         >
           <div className="place-card__mark">
             <span>Premium</span>
           </div>
-          <div className="near-places__image-wrapper place-card__image-wrapper">
+          <div className={`${className}__image-wrapper place-card__image-wrapper`}>
             <Link to={AppRoute.Offer}>
               <img
                 className="place-card__image"
@@ -72,8 +76,8 @@ function OffersScreenCards({ dataCards, points, onListItemHover }: TDataCards & 
         </article>
       )
       )}
-    </div>
+    </>
   );
 }
 
-export default OffersScreenCards;
+export default Cards;

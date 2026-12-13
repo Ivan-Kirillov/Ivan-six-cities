@@ -17,16 +17,29 @@ export type TCity = {
   zoom: number;
 };
 
-export type Point = {
+export type TPoint = {
   title: string;
   lat: number;
   lng: number;
 };
 
-export type TPoints = Point[];
+export type TPoints = TPoint[];
 
-export type TPointsCity = {
+export interface TPointsCity {
   points: TPoints;
   city: TCity;
+}
+
+export type TReview = {
+  id: number;
+  src: string;
+  name: string;
+  description: string;
+  dateTime: string;
+  date: string;
+}
+
+export type TReviews = {
+  reviews: TReview[];
 }
 

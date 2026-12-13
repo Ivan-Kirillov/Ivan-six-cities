@@ -1,13 +1,15 @@
-import {useRef, useEffect} from 'react';
-import {Icon, Marker, layerGroup} from 'leaflet';
+import { useRef, useEffect } from 'react';
+import { Icon, LayerGroup } from 'leaflet';
 import useMap from '../hooks/use-map';
-import { TPointsCity, Point } from '../types/types-mock';
+import { TPointsCity, TPoint } from '../types/types-mock';
 import { URL_MARKER_DEFAULT, URL_MARKER_CURRENT } from '../const';
 import 'leaflet/dist/leaflet.css';
+import leaflet from 'leaflet';
 
 type MapProps = {
-  selectedPoint: Point | undefined;
-};
+  selectedPoint?: TPoint | undefined;
+  className: string;
+} & TPointsCity;
 
 const defaultCustomIcon = new Icon({
   iconUrl: URL_MARKER_DEFAULT,
@@ -21,36 +23,35 @@ const currentCustomIcon = new Icon({
   iconAnchor: [20, 40]
 });
 
-function Map({city, points, selectedPoint}: MapProps & TPointsCity): JSX.Element {
-
-  const mapRef = useRef(null);
-  const map = useMap(mapRef, city);
+function Map({ city, points, selectedPoint, className }: MapProps): JSX.Element {
+  const mapContainerRef = useRef<HTMLDivElement>(null);
+  const map = useMap(mapContainerRef, city);
+  const markerLayer = useRef<LayerGroup>(leaflet.layerGroup());
 
   useEffect(() => {
     if (map) {
-      const markerLayer = layerGroup().addTo(map);
+      map.setView([city.lat, city.lng], city.zoom);
+      markerLayer.current.addTo(map);
+      markerLayer.current.clearLayers();
+    }
+  }, [city, map]);
+
+  useEffect(() => {
+    if (map) {
       points.forEach((point) => {
-        const marker = new Marker({
+        leaflet.marker({
           lat: point.lat,
           lng: point.lng
-        });
-
-        marker
-          .setIcon(
-            selectedPoint !== undefined && point.title === selectedPoint.title
-              ? currentCustomIcon
-              : defaultCustomIcon
-          )
-          .addTo(markerLayer);
+        }, {
+          icon: (selectedPoint !== undefined && point.title === selectedPoint.title)
+            ? currentCustomIcon
+            : defaultCustomIcon
+        }).addTo(markerLayer.current);
       });
-
-      return () => {
-        map.removeLayer(markerLayer);
-      };
     }
   }, [map, points, selectedPoint]);
 
-  return <section className="cities__map map" ref={mapRef}></section>;
+  return <section className={className} ref={mapContainerRef}></section>;
 }
 
 export default Map;
