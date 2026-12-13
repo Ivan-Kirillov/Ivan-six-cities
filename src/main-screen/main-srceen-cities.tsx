@@ -1,8 +1,19 @@
 import type { TMainProps } from '../types/types-components';
-import type { TDataCards } from '../types/types-mock';
+import type { TDataCards, TPointsCity, Point } from '../types/types-mock';
+import { useState } from 'react';
 import MainScreenCards from './main-screen-cards';
+import Map from '../map/map';
 
-function MainScreenCities({ offersCount, dataCards }: TMainProps & TDataCards): JSX.Element {
+function MainScreenCities({ offersCount, dataCards, city, points }: TMainProps & TDataCards & TPointsCity): JSX.Element {
+  const [selectedPoint, setSelectedPoint] = useState<Point | undefined>(
+    undefined
+  );
+
+  const handleListItemHover = (listItemName: string) => {
+    const currentPoint = points.find((point) => point.title === listItemName);
+
+    setSelectedPoint(currentPoint);
+  };
   return (
     <div className="cities__places-container container">
       <section className="cities__places places">
@@ -24,11 +35,11 @@ function MainScreenCities({ offersCount, dataCards }: TMainProps & TDataCards): 
           </ul>
         </form>
         <div className="cities__places-list places__list tabs__content">
-          <MainScreenCards dataCards={dataCards} />
+          <MainScreenCards dataCards={dataCards} points={points} onListItemHover={handleListItemHover} />
         </div>
       </section>
       <div className="cities__right-section">
-        <section className="cities__map map"></section>
+        <Map city={city} points={points} selectedPoint={selectedPoint}/>
       </div>
     </div>
   );

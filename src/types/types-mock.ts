@@ -6,6 +6,27 @@ export type TDataCard = {
   id: number;
 }
 
-export type TDataCards = {
+export interface TDataCards {
   dataCards: TDataCard[];
 }
+
+export type TCity = {
+  title: string;
+  lat: number;
+  lng: number;
+  zoom: number;
+};
+
+export type Point = {
+  title: string;
+  lat: number;
+  lng: number;
+};
+
+export type TPoints = Point[];
+
+export type TPointsCity = {
+  points: TPoints;
+  city: TCity;
+}
+

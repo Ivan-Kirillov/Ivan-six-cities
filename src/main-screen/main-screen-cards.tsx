@@ -1,12 +1,28 @@
 import { Link } from 'react-router-dom';
-import type { TDataCards } from '../types/types-mock';
+import {MouseEvent} from 'react';
+import type { TDataCards, TPoints } from '../types/types-mock';
 import { AppRoute } from '../const';
 
-function MainScreenCards({ dataCards }: TDataCards): JSX.Element {
+type ListProps = {
+  points: TPoints;
+  onListItemHover: (listItemName: string) => void;
+};
+
+function MainScreenCards({ dataCards, points, onListItemHover }: TDataCards & ListProps): JSX.Element {
+  const handleListItemHover = (event: MouseEvent<HTMLLIElement>) => {
+    event.preventDefault();
+    onListItemHover(event.currentTarget.title);
+  };
+
   return (
     <div className="cities__places-list places__list tabs__content">
-      {dataCards.map(({src, price, description, type, id }) => (
-        <article key={id} className="cities__card place-card">
+      {dataCards.map(({src, price, description, type, id }, index) => (
+        <article
+          key={id}
+          className="cities__card place-card"
+          onMouseEnter={handleListItemHover}
+          title={points[index].title}
+        >
           <div className="place-card__mark">
             <span>Premium</span>
           </div>

@@ -1,12 +1,24 @@
-import { Helmet } from 'react-helmet-async';
+import { useState } from 'react';
 import type { TOfferProps } from '../types/types-components';
-import type { TDataCards } from '../types/types-mock';
+import type { TDataCards, TPointsCity, Point } from '../types/types-mock';
+import { Helmet } from 'react-helmet-async';
 import { SrcImage, offerInsideDescriptions } from '../mock/offers';
 import Header from '../header/header';
 import OffersScreenForm from './offers-screen-form';
 import OffersScreenCards from './offers-screen-cards';
+import OfferScreenReviewsList from './offer-screen-reviews-list';
+import MapOffers from '../map/map-offers';
 
-function OffersScreen({ isAuth, dataCards }: TOfferProps & TDataCards): JSX.Element {
+function OffersScreen({ isAuth, dataCards, points, city }: TOfferProps & TDataCards & TPointsCity): JSX.Element {
+  const [selectedPoint, setSelectedPoint] = useState<Point | undefined>(
+    undefined
+  );
+
+  const handleListItemHover = (listItemName: string) => {
+    const currentPoint = points.find((point) => point.title === listItemName);
+    setSelectedPoint(currentPoint);
+  };
+
   return (
     <div className="page">
       <Helmet>
@@ -101,53 +113,19 @@ function OffersScreen({ isAuth, dataCards }: TOfferProps & TDataCards): JSX.Elem
                 </div>
               </div>
               <section className="offer__reviews reviews">
-                <h2 className="reviews__title">
-                  Reviews · <span className="reviews__amount">1</span>
-                </h2>
-                <ul className="reviews__list">
-                  <li className="reviews__item">
-                    <div className="reviews__user user">
-                      <div className="reviews__avatar-wrapper user__avatar-wrapper">
-                        <img
-                          className="reviews__avatar user__avatar"
-                          src="img/avatar-max.jpg"
-                          width={54}
-                          height={54}
-                          alt="Reviews avatar"
-                        />
-                      </div>
-                      <span className="reviews__user-name">Max</span>
-                    </div>
-                    <div className="reviews__info">
-                      <div className="reviews__rating rating">
-                        <div className="reviews__stars rating__stars">
-                          <span style={{ width: '80%' }} />
-                          <span className="visually-hidden">Rating</span>
-                        </div>
-                      </div>
-                      <p className="reviews__text">
-                        A quiet cozy and picturesque that hides behind a a river by
-                        the unique lightness of Amsterdam. The building is green and
-                        from 18th century.
-                      </p>
-                      <time className="reviews__time" dateTime="2019-04-24">
-                        April 2019
-                      </time>
-                    </div>
-                  </li>
-                </ul>
+                <OfferScreenReviewsList />
                 {isAuth && <OffersScreenForm />}
               </section>
             </div>
           </div>
-          <section className="offer__map map" />
+          <MapOffers city={city} points={points} selectedPoint={selectedPoint}/>
         </section>
         <div className="container">
           <section className="near-places places">
             <h2 className="near-places__title">
               Other places in the neighbourhood
             </h2>
-            <OffersScreenCards dataCards={dataCards} />
+            <OffersScreenCards dataCards={dataCards} points={points} onListItemHover={handleListItemHover} />
           </section>
         </div>
       </main>
