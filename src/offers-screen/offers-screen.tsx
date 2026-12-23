@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import type { TIsAuth } from '../types/types-components';
-import type { TDataCards, TPointsCity, TPoint } from '../types/types-mock';
+import type { TCity, TPoint, TPointsContainer } from '../types/types-mock';
 import type { TReviews } from '../types/types-mock';
 import { SrcImage, offerInsideDescriptions } from '../mock/offers';
 import { OFFERS_PAGE_MAP, OFFERS_CARDS_CLASSNAME, MAX_NEAR_OFFERS } from '../const';
@@ -11,15 +11,17 @@ import Cards from '../cards/cards';
 import OfferScreenReviewsList from './offer-screen-reviews-list';
 import Map from '../map/map';
 
-type TOffersProps = TIsAuth & TDataCards & TPointsCity & TReviews;
+type TOffersProps = TIsAuth & TPointsContainer & TReviews & {
+  currentCity: TCity;
+};
 
-function OffersScreen({ isAuth, dataCards, points, city, reviews }: TOffersProps): JSX.Element {
+function OffersScreen({ isAuth, points, currentCity, reviews }: TOffersProps): JSX.Element {
   const [selectedPoint, setSelectedPoint] = useState<TPoint | undefined>(
     undefined
   );
 
-  const handleListItemHover = (listItemName: string) => {
-    const currentPoint = points.find((point) => point.title === listItemName);
+  const handleListItemHover = (pointId: string) => {
+    const currentPoint = points.find((point) => point.id === pointId);
     setSelectedPoint(currentPoint);
   };
 
@@ -123,7 +125,7 @@ function OffersScreen({ isAuth, dataCards, points, city, reviews }: TOffersProps
             </div>
           </div>
           <Map
-            city={city}
+            currentCity={currentCity}
             points={points}
             selectedPoint={selectedPoint}
             className={OFFERS_PAGE_MAP}
@@ -136,7 +138,7 @@ function OffersScreen({ isAuth, dataCards, points, city, reviews }: TOffersProps
             </h2>
             <div className="near-places__list places__list">
               <Cards
-                dataCards={dataCards}
+                currentCity={currentCity}
                 points={points}
                 onListItemHover={handleListItemHover}
                 className={OFFERS_CARDS_CLASSNAME}

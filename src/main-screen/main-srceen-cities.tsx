@@ -1,22 +1,25 @@
 import type { TOffersCount } from '../types/types-components';
-import type { TDataCards, TPointsCity, TPoint } from '../types/types-mock';
+import type { TPointsContainer, TPoint, TCity } from '../types/types-mock';
 import { useState } from 'react';
 import { MAIN_PAGE_MAP, MAIN_CARDS_CLASSNAME } from '../const';
 import Cards from '../cards/cards';
 import Map from '../map/map';
 
-type TMainProps = TOffersCount & TDataCards & TPointsCity;
 
-function MainScreenCities({ offersCount, dataCards, city, points }: TMainProps): JSX.Element {
+type TMainProps = TOffersCount & TPointsContainer & {
+  currentCity: TCity;
+};
+
+function MainScreenCities({ offersCount, currentCity, points }: TMainProps): JSX.Element {
   const [selectedPoint, setSelectedPoint] = useState<TPoint | undefined>(
     undefined
   );
 
-  const handleListItemHover = (listItemName: string) => {
-    const currentPoint = points.find((point) => point.title === listItemName);
-
+  const handleListItemHover = (pointId: string) => {
+    const currentPoint = points.find((point) => point.id === pointId);
     setSelectedPoint(currentPoint);
   };
+
   return (
     <div className="cities__places-container container">
       <section className="cities__places places">
@@ -40,7 +43,7 @@ function MainScreenCities({ offersCount, dataCards, city, points }: TMainProps):
         <div className="cities__places-list places__list tabs__content">
           <div className="cities__places-list places__list tabs__content">
             <Cards
-              dataCards={dataCards}
+              currentCity={currentCity}
               points={points}
               onListItemHover={handleListItemHover}
               className={MAIN_CARDS_CLASSNAME}
@@ -50,7 +53,7 @@ function MainScreenCities({ offersCount, dataCards, city, points }: TMainProps):
       </section>
       <div className="cities__right-section">
         <Map
-          city={city}
+          currentCity={currentCity}
           points={points}
           selectedPoint={selectedPoint}
           className={MAIN_PAGE_MAP}

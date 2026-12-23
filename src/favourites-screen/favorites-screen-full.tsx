@@ -1,9 +1,9 @@
 import { Helmet } from 'react-helmet-async';
-import type { TDataCards } from '../types/types-mock';
+import type { TPointsContainer } from '../types/types-mock';
 import Header from '../header/header';
 import FavoritesScreenCards from './favorites-screen-cards';
 
-function FavoritesScreenFull({dataCards}: TDataCards): JSX.Element {
+function FavoritesScreenFull({points}: TPointsContainer): JSX.Element {
   return (
     <div className="page">
       <Helmet>
@@ -23,7 +23,7 @@ function FavoritesScreenFull({dataCards}: TDataCards): JSX.Element {
                     </a>
                   </div>
                 </div>
-                <FavoritesScreenCards dataCards={dataCards} />
+                <FavoritesScreenCards points={points} />
               </li>
               <li className="favorites__locations-items">
                 <div className="favorites__locations locations locations--current">
@@ -33,7 +33,7 @@ function FavoritesScreenFull({dataCards}: TDataCards): JSX.Element {
                     </a>
                   </div>
                 </div>
-                <FavoritesScreenCards dataCards={dataCards} />
+                <FavoritesScreenCards points={points} />
               </li>
             </ul>
           </section>

@@ -52,3 +52,6 @@ export const MAIN_CARDS_CLASSNAME = 'cities';
 
 export const OFFERS_CARDS_CLASSNAME = 'near-places';
 
+export const CITY_CLASS_ACTIVE = 'tabs__item--active';
+
+

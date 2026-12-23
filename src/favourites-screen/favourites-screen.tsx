@@ -1,10 +1,12 @@
 import type { THasFavoritesOffers } from '../types/types-components';
-import type { TDataCards } from '../types/types-mock';
+import type { TPointsContainer } from '../types/types-mock';
 import FavoritesScreenFull from './favorites-screen-full';
 import FavouritesScreenEmpty from './favourites-screen-empty';
 
-function FavouritesScreen({ hasFavoritesOffers = false, dataCards }: THasFavoritesOffers & TDataCards): JSX.Element {
-  const FavoriteComponent = hasFavoritesOffers ? <FavoritesScreenFull dataCards={dataCards} /> : <FavouritesScreenEmpty />;
+type TFavoriteProps = THasFavoritesOffers & TPointsContainer
+
+function FavouritesScreen({ hasFavoritesOffers = false, points }: TFavoriteProps): JSX.Element {
+  const FavoriteComponent = hasFavoritesOffers ? <FavoritesScreenFull points={points} /> : <FavouritesScreenEmpty />;
   return (
     FavoriteComponent
   );

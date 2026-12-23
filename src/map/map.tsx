@@ -1,7 +1,7 @@
 import { useRef, useEffect } from 'react';
 import { Icon, LayerGroup } from 'leaflet';
 import useMap from '../hooks/use-map';
-import { TPointsCity, TPoint } from '../types/types-mock';
+import { TPoint, TPointsContainer, TCity } from '../types/types-mock';
 import { URL_MARKER_DEFAULT, URL_MARKER_CURRENT } from '../const';
 import 'leaflet/dist/leaflet.css';
 import leaflet from 'leaflet';
@@ -9,7 +9,8 @@ import leaflet from 'leaflet';
 type MapProps = {
   selectedPoint?: TPoint | undefined;
   className: string;
-} & TPointsCity;
+  currentCity: TCity;
+} & TPointsContainer;
 
 const defaultCustomIcon = new Icon({
   iconUrl: URL_MARKER_DEFAULT,
@@ -23,33 +24,38 @@ const currentCustomIcon = new Icon({
   iconAnchor: [20, 40]
 });
 
-function Map({ city, points, selectedPoint, className }: MapProps): JSX.Element {
+function Map({ currentCity, points, selectedPoint, className }: MapProps): JSX.Element {
   const mapContainerRef = useRef<HTMLDivElement>(null);
-  const map = useMap(mapContainerRef, city);
+  const map = useMap(mapContainerRef, currentCity);
   const markerLayer = useRef<LayerGroup>(leaflet.layerGroup());
 
   useEffect(() => {
     if (map) {
-      map.setView([city.lat, city.lng], city.zoom);
+      map.setView([currentCity.location.latitude, currentCity.location.longitude], currentCity.location.zoom);
       markerLayer.current.addTo(map);
       markerLayer.current.clearLayers();
     }
-  }, [city, map]);
+  }, [currentCity, map]);
 
   useEffect(() => {
     if (map) {
-      points.forEach((point) => {
+      const currentPoints: (TPoint | undefined)[] = points.map((point) => {
+        if(point.city.name === currentCity.name) {
+          return point;
+        }
+      });
+      currentPoints.forEach((point) => {
         leaflet.marker({
-          lat: point.lat,
-          lng: point.lng
+          lat: point?.location.latitude || 0,
+          lng: point?.location.longitude || 0
         }, {
-          icon: (selectedPoint !== undefined && point.title === selectedPoint.title)
+          icon: (selectedPoint !== undefined && point?.title === selectedPoint.title)
             ? currentCustomIcon
             : defaultCustomIcon
         }).addTo(markerLayer.current);
       });
     }
-  }, [map, points, selectedPoint]);
+  }, [map, points, selectedPoint, currentCity]);
 
   return <section className={className} ref={mapContainerRef}></section>;
 }
