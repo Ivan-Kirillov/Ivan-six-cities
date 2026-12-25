@@ -1,10 +1,10 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { CITY_CLASS_ACTIVE } from '../const';
 import { CITIES } from '../mock/cities';
+import { DEFAULT_CITY_NAME } from '../mock/cities';
+import { CITY_CLASS_ACTIVE } from '../const';
 import { TPointsContainer } from '../types/types-mock';
 import { TCity } from '../types/types-mock';
-import { useState } from 'react';
-import { DEFAULT_CITY_NAME } from '../mock/cities';
 
 type TMainScreenHeaders = {
   setCurrentCity: (param: TCity | undefined) => void;

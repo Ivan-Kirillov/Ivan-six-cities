@@ -1,7 +1,7 @@
 import { Helmet } from 'react-helmet-async';
-import type { TPointsContainer } from '../types/types-mock';
 import Header from '../header/header';
 import FavoritesScreenCards from './favorites-screen-cards';
+import type { TPointsContainer } from '../types/types-mock';
 
 function FavoritesScreenFull({points}: TPointsContainer): JSX.Element {
   const favoritePoints = points.filter((point) => point.isFavorite);

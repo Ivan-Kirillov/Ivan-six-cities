@@ -1,16 +1,16 @@
-import { Link } from 'react-router-dom';
 import { MouseEvent } from 'react';
-import type { TCity, TPointsContainer } from '../types/types-mock';
+import { Link } from 'react-router-dom';
 import { AppRoute } from '../const';
+import type { TCity, TPointsContainer } from '../types/types-mock';
 
-type TListProps = TPointsContainer & {
+type TCardsProps = {
   onListItemHover: (listItemName: string) => void;
   className: string;
   maxOffers?: number;
   currentCity: TCity | undefined;
 };
 
-function Cards({ points, onListItemHover, className, maxOffers, currentCity }: TPointsContainer & TListProps): JSX.Element {
+function Cards({ points, onListItemHover, className, maxOffers, currentCity }: TPointsContainer & TCardsProps): JSX.Element {
   const handleListItemHover = (event: MouseEvent<HTMLLIElement>) => {
     event.preventDefault();
     onListItemHover(event.currentTarget.id);

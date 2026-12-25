@@ -570,7 +570,7 @@ export const POINTS = [
       'longitude': 6.47938,
       'zoom': 8
     },
-    'isFavorite': false,
+    'isFavorite': true,
     'isPremium': false,
     'rating': 4,
     'previewImage': 'img/room.jpg'

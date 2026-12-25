@@ -1,16 +1,16 @@
+import { useState } from 'react';
 import { Route, BrowserRouter, Routes } from 'react-router-dom';
-import { AppRoute, AuthorizationStatus } from '../const';
 import { HelmetProvider } from 'react-helmet-async';
-import { OffersCountInterface, IsAuthInterface, HasFavoritesOffersInterface } from '../types/types-components';
-import type { TReviews, TPointsContainer, TPoint, TCity } from '../types/types-mock';
+import { AppRoute, AuthorizationStatus } from '../const';
+import PrivateRoute from '../private-route/private-route';
+import { DEFAULT_CITY_NAME } from '../mock/cities';
 import MainScreen from '../main-screen/main-screen';
 import FavouritesScreen from '../favourites-screen/favourites-screen';
 import LoginScreen from '../login-screen/login-screen';
 import OffersScreen from '../offers-screen/offers-screen';
 import NotFoundScreen from '../not-found-screen/not-found-screen';
-import PrivateRoute from '../private-route/private-route';
-import { DEFAULT_CITY_NAME } from '../mock/cities';
-import { useState } from 'react';
+import { OffersCountInterface, IsAuthInterface, HasFavoritesOffersInterface } from '../types/types-components';
+import type { TReviews, TPointsContainer, TPoint, TCity } from '../types/types-mock';
 
 interface AppPropsInterface extends
   TReviews,

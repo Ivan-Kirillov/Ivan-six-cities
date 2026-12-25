@@ -22,7 +22,6 @@ rating: number;
 previewImage: string;
 }
 
-
 export interface TPointsContainer {
   points: TPoint[];
 }

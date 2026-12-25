@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom';
-import type { TPointsContainer} from '../types/types-mock';
 import { AppRoute } from '../const';
-
+import type { TPointsContainer} from '../types/types-mock';
 
 function FavoritesScreenCards({ points }: TPointsContainer): JSX.Element {
   return (

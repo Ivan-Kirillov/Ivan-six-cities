@@ -1,16 +1,15 @@
-import type { OffersCountInterface } from '../types/types-components';
-import type { TPointsContainer, TPoint, TCity } from '../types/types-mock';
 import { useState } from 'react';
 import { MAIN_PAGE_MAP, MAIN_CARDS_CLASSNAME } from '../const';
 import Cards from '../cards/cards';
 import Map from '../map/map';
+import type { TPointsContainer, TPoint, TCity } from '../types/types-mock';
 
 
-type TMainProps = OffersCountInterface & TPointsContainer & {
+type TMainProps = TPointsContainer & {
   currentCity: TCity | undefined;
 };
 
-function MainScreenCities({ offersCount, currentCity, points }: TMainProps): JSX.Element {
+function MainScreenCities({ currentCity, points }: TMainProps): JSX.Element {
   const [selectedPoint, setSelectedPoint] = useState<TPoint | undefined>(
     undefined
   );
@@ -20,11 +19,14 @@ function MainScreenCities({ offersCount, currentCity, points }: TMainProps): JSX
     setSelectedPoint(currentPoint);
   };
 
+  const currentPoints = points.filter((point) => point.city.name === currentCity?.name);
+  const offersCount = currentPoints.length;
+
   return (
     <div className="cities__places-container container">
       <section className="cities__places places">
         <h2 className="visually-hidden">Places</h2>
-        <b className="places__found">{offersCount} places to stay in Amsterdam</b>
+        <b className="places__found">{offersCount} places to stay in {currentCity?.name}</b>
         <form className="places__sorting" action="#" method="get">
           <span className="places__sorting-caption">Sort by</span>
           <span className="places__sorting-type" tabIndex={0}>
