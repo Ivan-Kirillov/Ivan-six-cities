@@ -1,29 +1,4 @@
-// export const POINTS = [
-//   {
-//     title: 'Место в Амстердаме 1',
-//     lat: 52.3909553943508,
-//     lng: 4.85309666406198
-//   },
-//   {
-//     title: 'Место в Амстердаме 2',
-//     lat: 52.3609553943508,
-//     lng: 4.85309666406198
-//   },
-//   {
-//     title: 'Место в Амстердаме 3',
-//     lat: 52.3909553943508,
-//     lng: 4.929309666406198
-//   },
-//   {
-//     title: 'Место в Амстердаме 4',
-//     lat: 52.3809553943508,
-//     lng: 4.939309666406198
-//   },
-// ];
-
-import { TPoints } from '../types/types-mock';
-
-export const POINTS: TPoints = [
+export const POINTS = [
   // Amster 1
   {
     'id': '6af6f711-c28d-4121-82cd-e0b462a27f001',
@@ -39,8 +14,8 @@ export const POINTS: TPoints = [
       }
     },
     'location': {
-      'latitude': 52.3909553943508,
-      'longitude': 4.85309666406198,
+      'latitude': 52.1909553943508,
+      'longitude': 4.15309666406198,
       'zoom': 8
     },
     'isFavorite': false,
@@ -57,14 +32,14 @@ export const POINTS: TPoints = [
     'city': {
       'name': 'Amsterdam',
       'location': {
-        'latitude': 52.35514938496378,
-        'longitude': 4.673877537499948,
+        'latitude': 52.25514938496378,
+        'longitude': 4.273877537499948,
         'zoom': 8
       }
     },
     'location': {
-      'latitude': 52.3609553943508,
-      'longitude': 4.85309666406198,
+      'latitude': 52.2609553943508,
+      'longitude': 4.2309666406198,
       'zoom': 8
     },
     'isFavorite': false,
@@ -88,7 +63,7 @@ export const POINTS: TPoints = [
     },
     'location': {
       'latitude': 52.3909553943508,
-      'longitude': 4.929309666406198,
+      'longitude': 4.329309666406198,
       'zoom': 8
     },
     'isFavorite': false,
@@ -111,8 +86,8 @@ export const POINTS: TPoints = [
       }
     },
     'location': {
-      'latitude': 52.3809553943508,
-      'longitude': 4.939309666406198,
+      'latitude': 52.4809553943508,
+      'longitude': 4.439309666406198,
       'zoom': 8
     },
     'isFavorite': false,
@@ -135,8 +110,8 @@ export const POINTS: TPoints = [
       }
     },
     'location': {
-      'latitude': 48.85342,
-      'longitude': 2.34882,
+      'latitude': 48.15342,
+      'longitude': 2.14882,
       'zoom': 8
     },
     'isFavorite': false,
@@ -159,8 +134,8 @@ export const POINTS: TPoints = [
       }
     },
     'location': {
-      'latitude': 48.85344,
-      'longitude': 2.34884,
+      'latitude': 48.25344,
+      'longitude': 2.24884,
       'zoom': 8
     },
     'isFavorite': false,
@@ -183,7 +158,7 @@ export const POINTS: TPoints = [
       }
     },
     'location': {
-      'latitude': 48.85346,
+      'latitude': 48.35346,
       'longitude': 2.34886,
       'zoom': 8
     },
@@ -207,8 +182,8 @@ export const POINTS: TPoints = [
       }
     },
     'location': {
-      'latitude': 48.85348,
-      'longitude': 2.34888,
+      'latitude': 48.45348,
+      'longitude': 2.44888,
       'zoom': 8
     },
     'isFavorite': false,
@@ -231,8 +206,8 @@ export const POINTS: TPoints = [
       }
     },
     'location': {
-      'latitude': 50.93332,
-      'longitude': 6.95112,
+      'latitude': 50.13332,
+      'longitude': 6.15112,
       'zoom': 8
     },
     'isFavorite': false,
@@ -255,8 +230,8 @@ export const POINTS: TPoints = [
       }
     },
     'location': {
-      'latitude': 50.93334,
-      'longitude': 6.95114,
+      'latitude': 50.23334,
+      'longitude': 6.25114,
       'zoom': 8
     },
     'isFavorite': false,
@@ -279,8 +254,8 @@ export const POINTS: TPoints = [
       }
     },
     'location': {
-      'latitude': 50.93336,
-      'longitude': 6.95116,
+      'latitude': 50.33336,
+      'longitude': 6.35116,
       'zoom': 8
     },
     'isFavorite': false,
@@ -303,8 +278,8 @@ export const POINTS: TPoints = [
       }
     },
     'location': {
-      'latitude': 50.93338,
-      'longitude': 6.95118,
+      'latitude': 50.43338,
+      'longitude': 6.45118,
       'zoom': 8
     },
     'isFavorite': false,
@@ -327,8 +302,8 @@ export const POINTS: TPoints = [
       }
     },
     'location': {
-      'latitude': 50.85042,
-      'longitude': 4.05002,
+      'latitude': 50.15042,
+      'longitude': 4.15002,
       'zoom': 8
     },
     'isFavorite': false,
@@ -351,8 +326,8 @@ export const POINTS: TPoints = [
       }
     },
     'location': {
-      'latitude': 50.85044,
-      'longitude': 4.05004,
+      'latitude': 50.25044,
+      'longitude': 4.25004,
       'zoom': 8
     },
     'isFavorite': false,
@@ -375,8 +350,8 @@ export const POINTS: TPoints = [
       }
     },
     'location': {
-      'latitude': 50.85046,
-      'longitude': 4.05006,
+      'latitude': 50.35046,
+      'longitude': 4.35006,
       'zoom': 8
     },
     'isFavorite': false,
@@ -399,8 +374,8 @@ export const POINTS: TPoints = [
       }
     },
     'location': {
-      'latitude': 50.85048,
-      'longitude': 4.05008,
+      'latitude': 50.45048,
+      'longitude': 4.45008,
       'zoom': 8
     },
     'isFavorite': false,
@@ -423,8 +398,8 @@ export const POINTS: TPoints = [
       }
     },
     'location': {
-      'latitude': 53.55072,
-      'longitude': 9.99302,
+      'latitude': 53.15072,
+      'longitude': 9.19302,
       'zoom': 8
     },
     'isFavorite': false,
@@ -447,8 +422,8 @@ export const POINTS: TPoints = [
       }
     },
     'location': {
-      'latitude': 53.55074,
-      'longitude': 9.99304,
+      'latitude': 53.25074,
+      'longitude': 9.29304,
       'zoom': 8
     },
     'isFavorite': false,
@@ -471,8 +446,8 @@ export const POINTS: TPoints = [
       }
     },
     'location': {
-      'latitude': 53.55076,
-      'longitude': 9.99306,
+      'latitude': 53.35076,
+      'longitude': 9.39306,
       'zoom': 8
     },
     'isFavorite': false,
@@ -495,8 +470,8 @@ export const POINTS: TPoints = [
       }
     },
     'location': {
-      'latitude': 53.55078,
-      'longitude': 9.99308,
+      'latitude': 53.45078,
+      'longitude': 9.49308,
       'zoom': 8
     },
     'isFavorite': false,
@@ -519,8 +494,8 @@ export const POINTS: TPoints = [
       }
     },
     'location': {
-      'latitude': 51.22322,
-      'longitude': 6.77932,
+      'latitude': 51.12322,
+      'longitude': 6.17932,
       'zoom': 8
     },
     'isFavorite': false,
@@ -544,7 +519,7 @@ export const POINTS: TPoints = [
     },
     'location': {
       'latitude': 51.22324,
-      'longitude': 6.77934,
+      'longitude': 6.27934,
       'zoom': 8
     },
     'isFavorite': false,
@@ -567,8 +542,8 @@ export const POINTS: TPoints = [
       }
     },
     'location': {
-      'latitude': 51.22326,
-      'longitude': 6.77936,
+      'latitude': 51.32326,
+      'longitude': 6.37936,
       'zoom': 8
     },
     'isFavorite': false,
@@ -591,8 +566,8 @@ export const POINTS: TPoints = [
       }
     },
     'location': {
-      'latitude': 51.22328,
-      'longitude': 6.77938,
+      'latitude': 51.42328,
+      'longitude': 6.47938,
       'zoom': 8
     },
     'isFavorite': false,

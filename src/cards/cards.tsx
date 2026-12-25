@@ -16,22 +16,18 @@ function Cards({ points, onListItemHover, className, maxOffers, currentCity }: T
     onListItemHover(event.currentTarget.id);
   };
 
-  const maxOffersCount = maxOffers ? maxOffers : (points.length);
-  const currentPoints = points.map((point) => {
-    if(point.city.name === currentCity.name) {
-      return point;
-    }
-  });
+  const currentPoints = points.filter((point) => point.city.name === currentCity.name).map((point) => point);
+  const maxOffersCount = maxOffers ? maxOffers : (currentPoints.length);
 
   return (
     <>
       {currentPoints.map((point, index) => (
-        index < maxOffersCount &&
+        index < maxOffersCount && point !== undefined &&
         <article
-          key={point?.id}
+          key={point.id}
           className={`${className}__card place-card`}
           onMouseEnter={handleListItemHover}
-          id={point?.id}
+          id={point.id}
         >
           <div className="place-card__mark">
             <span>Premium</span>
@@ -40,7 +36,7 @@ function Cards({ points, onListItemHover, className, maxOffers, currentCity }: T
             <Link to={AppRoute.Offer}>
               <img
                 className="place-card__image"
-                src={point?.previewImage}
+                src={point.previewImage}
                 width={260}
                 height={200}
                 alt="Place image"

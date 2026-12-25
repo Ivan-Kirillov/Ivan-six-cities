@@ -30,12 +30,14 @@ function Map({ currentCity, points, selectedPoint, className }: MapProps): JSX.E
   const markerLayer = useRef<LayerGroup>(leaflet.layerGroup());
 
   useEffect(() => {
+    // console.log('Смена карты');
+    // console.log(currentCity);
     if (map) {
       map.setView([currentCity.location.latitude, currentCity.location.longitude], currentCity.location.zoom);
       markerLayer.current.addTo(map);
       markerLayer.current.clearLayers();
     }
-  }, [currentCity, map]);
+  }, [currentCity, selectedPoint, map]);
 
   useEffect(() => {
     if (map) {
