@@ -5,18 +5,9 @@ import { TCurrentCityName, TPointsContainer } from '../types/types-mock';
 import { TCity } from '../types/types-mock';
 
 type TMainScreenHeaders = {
-  setCurrentCity: (param: TCity) => void;
+  setCurrentCity: (param: TCity | undefined) => void;
   setCurrentCityName: (param: string) => void;
 }
-
-const myDefaultCity: TCity = {
-  'name': 'Amsterdam',
-  'location': {
-    'latitude': 52.35514938496378,
-    'longitude': 4.673877537499948,
-    'zoom': 8
-  }
-};
 
 function MainScreenHeaders({currentCityName, setCurrentCityName, setCurrentCity, points} : TCurrentCityName & TMainScreenHeaders & TPointsContainer): JSX.Element {
   return (
@@ -30,7 +21,7 @@ function MainScreenHeaders({currentCityName, setCurrentCityName, setCurrentCity,
               onClick={() => {
                 setCurrentCityName(city);
                 const currentCity = points.find((point) => point.city.name === currentCityName)?.city;
-                setCurrentCity(currentCity || myDefaultCity);
+                setCurrentCity(currentCity);
               }}
             >
               <span>{city}</span>

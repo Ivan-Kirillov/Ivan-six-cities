@@ -9,7 +9,7 @@ import leaflet from 'leaflet';
 type MapProps = {
   selectedPoint?: TPoint | undefined;
   className: string;
-  currentCity: TCity;
+  currentCity: TCity | undefined;
 } & TPointsContainer;
 
 const defaultCustomIcon = new Icon({
@@ -30,9 +30,7 @@ function Map({ currentCity, points, selectedPoint, className }: MapProps): JSX.E
   const markerLayer = useRef<LayerGroup>(leaflet.layerGroup());
 
   useEffect(() => {
-    // console.log('Смена карты');
-    // console.log(currentCity);
-    if (map) {
+    if (map && currentCity) {
       map.setView([currentCity.location.latitude, currentCity.location.longitude], currentCity.location.zoom);
       markerLayer.current.addTo(map);
       markerLayer.current.clearLayers();
@@ -40,7 +38,7 @@ function Map({ currentCity, points, selectedPoint, className }: MapProps): JSX.E
   }, [currentCity, selectedPoint, map]);
 
   useEffect(() => {
-    if (map) {
+    if (map && currentCity) {
       const currentPoints: (TPoint | undefined)[] = points.map((point) => {
         if(point.city.name === currentCity.name) {
           return point;

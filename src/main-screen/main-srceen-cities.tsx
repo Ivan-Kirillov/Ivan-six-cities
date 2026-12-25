@@ -7,7 +7,7 @@ import Map from '../map/map';
 
 
 type TMainProps = TOffersCount & TPointsContainer & {
-  currentCity: TCity;
+  currentCity: TCity | undefined;
 };
 
 function MainScreenCities({ offersCount, currentCity, points }: TMainProps): JSX.Element {

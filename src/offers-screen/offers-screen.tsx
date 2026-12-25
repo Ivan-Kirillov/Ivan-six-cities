@@ -12,7 +12,7 @@ import OfferScreenReviewsList from './offer-screen-reviews-list';
 import Map from '../map/map';
 
 type TOffersProps = TIsAuth & TPointsContainer & TReviews & {
-  currentCity: TCity;
+  currentCity: TCity | undefined;
 };
 
 function OffersScreen({ isAuth, points, currentCity, reviews }: TOffersProps): JSX.Element {

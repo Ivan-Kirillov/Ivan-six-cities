@@ -20,19 +20,10 @@ THasFavoritesOffers,
 TPointsContainer
 {}
 
-const myDefaultCity: TCity = {
-  'name': 'Amsterdam',
-  'location': {
-    'latitude': 52.35514938496378,
-    'longitude': 4.673877537499948,
-    'zoom': 8
-  }
-};
-
 function App({ offersCount, isAuth, hasFavoritesOffers, points, reviews }: TAppProps): JSX.Element {
   const defaultPoint: TPoint | undefined = points?.find((point: TPoint) => point.city.name === DEFAULT_CITY_NAME);
-  const defaultCity: TCity = defaultPoint?.city || myDefaultCity;
-  const [currentCity, setCurrentCity] = useState<TCity>(defaultCity);
+  const defaultCity: TCity | undefined = defaultPoint?.city;
+  const [currentCity, setCurrentCity] = useState<TCity | undefined>(defaultCity);
   const [currentCityName, setCurrentCityName] = useState<string>(DEFAULT_CITY_NAME);
 
   return (

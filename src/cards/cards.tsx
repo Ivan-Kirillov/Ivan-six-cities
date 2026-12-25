@@ -7,7 +7,7 @@ type TListProps = TPointsContainer & {
   onListItemHover: (listItemName: string) => void;
   className: string;
   maxOffers?: number;
-  currentCity: TCity;
+  currentCity: TCity | undefined;
 };
 
 function Cards({ points, onListItemHover, className, maxOffers, currentCity }: TPointsContainer & TListProps): JSX.Element {
@@ -16,7 +16,7 @@ function Cards({ points, onListItemHover, className, maxOffers, currentCity }: T
     onListItemHover(event.currentTarget.id);
   };
 
-  const currentPoints = points.filter((point) => point.city.name === currentCity.name).map((point) => point);
+  const currentPoints = points.filter((point) => point.city.name === currentCity?.name).map((point) => point);
   const maxOffersCount = maxOffers ? maxOffers : (currentPoints.length);
 
   return (

@@ -8,9 +8,9 @@ import Header from '../header/header';
 import { TCity, TCurrentCityName } from '../types/types-mock';
 
 type TMainProps = TOffersCount & TPointsContainer & TCurrentCityName & {
-  setCurrentCity: (param: TCity) => void;
+  setCurrentCity: (param: TCity | undefined) => void;
   setCurrentCityName: (param: string) => void;
-  currentCity: TCity;
+  currentCity: TCity | undefined;
 }
 
 function MainScreen({ offersCount = 0, points, currentCityName, setCurrentCity, setCurrentCityName, currentCity }: TMainProps): JSX.Element {
