@@ -1,13 +1,13 @@
-export interface TOffersCount {
+export interface OffersCountInterface {
   offersCount?: number;
 }
 
-export interface TIsAuth {
+export interface IsAuthInterface {
   isAuth: boolean;
 }
 
-export interface THasFavoritesOffers {
+export interface HasFavoritesOffersInterface {
   hasFavoritesOffers?: boolean;
 }
 
-export interface TAppProps extends TOffersCount, TIsAuth, THasFavoritesOffers { }
+export interface AppPropsInterface extends OffersCountInterface, IsAuthInterface, HasFavoritesOffersInterface { }

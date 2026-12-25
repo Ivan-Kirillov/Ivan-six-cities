@@ -1,41 +1,3 @@
-export type TDataCard = {
-  src: string;
-  price: number;
-  description: string;
-  type: string;
-  id: number;
-}
-
-export interface TDataCards {
-  dataCards: TDataCard[];
-}
-
-export type TCurrentCityName = {
-  currentCityName: string;
-}
-
-// export type TCity = {
-//   title: string;
-//   lat: number;
-//   lng: number;
-//   zoom: number;
-// };
-
-// export type TPoint = {
-//   title: string;
-//   lat: number;
-//   lng: number;
-// };
-
-// export type TPoints = TPoint[];
-
-// export interface TPointsCity {
-//   points: TPoints;
-//   city: TCity;
-// }
-
-export type TCities = string[];
-
 export type TLocation = {
 latitude: number;
 longitude: number;
@@ -60,12 +22,10 @@ rating: number;
 previewImage: string;
 }
 
-export type TPoints = TPoint[];
 
 export interface TPointsContainer {
-  points: TPoints;
+  points: TPoint[];
 }
-
 
 export interface TReview {
   id: number;

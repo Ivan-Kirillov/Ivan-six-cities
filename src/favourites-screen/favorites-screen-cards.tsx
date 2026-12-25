@@ -6,7 +6,7 @@ import { AppRoute } from '../const';
 function FavoritesScreenCards({ points }: TPointsContainer): JSX.Element {
   return (
     <div className="favorites__places">
-      {points.map((point) => (
+      {points.filter((point) => point.isFavorite).map((point) => (
         <article key={point.id} className="favorites__card place-card">
           <div className="favorites__image-wrapper place-card__image-wrapper">
             <Link to={AppRoute.Offer}>

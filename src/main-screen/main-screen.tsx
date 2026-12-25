@@ -1,19 +1,18 @@
 import { Helmet } from 'react-helmet-async';
-import type { TOffersCount } from '../types/types-components';
+import type { OffersCountInterface } from '../types/types-components';
 import type { TPointsContainer } from '../types/types-mock';
 import MainScreenCities from './main-srceen-cities';
 import MainScreenEmptyCities from './main-screen-empty-cities';
 import MainScreenHeaders from './main-screen-headers';
 import Header from '../header/header';
-import { TCity, TCurrentCityName } from '../types/types-mock';
+import { TCity } from '../types/types-mock';
 
-type TMainProps = TOffersCount & TPointsContainer & TCurrentCityName & {
+type TMainProps = OffersCountInterface & TPointsContainer & {
   setCurrentCity: (param: TCity | undefined) => void;
-  setCurrentCityName: (param: string) => void;
   currentCity: TCity | undefined;
 }
 
-function MainScreen({ offersCount = 0, points, currentCityName, setCurrentCity, setCurrentCityName, currentCity }: TMainProps): JSX.Element {
+function MainScreen({ offersCount = 0, points, setCurrentCity, currentCity }: TMainProps): JSX.Element {
   return (
     <div className="page page--gray page--main">
       <Helmet>
@@ -25,9 +24,7 @@ function MainScreen({ offersCount = 0, points, currentCityName, setCurrentCity, 
         <div className="tabs">
           <MainScreenHeaders
             points={points}
-            currentCityName={currentCityName}
             setCurrentCity={setCurrentCity}
-            setCurrentCityName={setCurrentCityName}
           />
         </div>
         <div className="cities">

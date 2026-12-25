@@ -1,4 +1,4 @@
-import type { TOffersCount } from '../types/types-components';
+import type { OffersCountInterface } from '../types/types-components';
 import type { TPointsContainer, TPoint, TCity } from '../types/types-mock';
 import { useState } from 'react';
 import { MAIN_PAGE_MAP, MAIN_CARDS_CLASSNAME } from '../const';
@@ -6,7 +6,7 @@ import Cards from '../cards/cards';
 import Map from '../map/map';
 
 
-type TMainProps = TOffersCount & TPointsContainer & {
+type TMainProps = OffersCountInterface & TPointsContainer & {
   currentCity: TCity | undefined;
 };
 

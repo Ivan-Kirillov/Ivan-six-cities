@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Helmet } from 'react-helmet-async';
-import type { TIsAuth } from '../types/types-components';
+import type { IsAuthInterface } from '../types/types-components';
 import type { TCity, TPoint, TPointsContainer } from '../types/types-mock';
 import type { TReviews } from '../types/types-mock';
 import { SrcImage, offerInsideDescriptions } from '../mock/offers';
@@ -11,7 +11,7 @@ import Cards from '../cards/cards';
 import OfferScreenReviewsList from './offer-screen-reviews-list';
 import Map from '../map/map';
 
-type TOffersProps = TIsAuth & TPointsContainer & TReviews & {
+type TOffersProps = IsAuthInterface & TPointsContainer & TReviews & {
   currentCity: TCity | undefined;
 };
 

@@ -1,15 +1,17 @@
 import { Link } from 'react-router-dom';
 import { CITY_CLASS_ACTIVE } from '../const';
 import { CITIES } from '../mock/cities';
-import { TCurrentCityName, TPointsContainer } from '../types/types-mock';
+import { TPointsContainer } from '../types/types-mock';
 import { TCity } from '../types/types-mock';
+import { useState } from 'react';
+import { DEFAULT_CITY_NAME } from '../mock/cities';
 
 type TMainScreenHeaders = {
   setCurrentCity: (param: TCity | undefined) => void;
-  setCurrentCityName: (param: string) => void;
 }
 
-function MainScreenHeaders({currentCityName, setCurrentCityName, setCurrentCity, points} : TCurrentCityName & TMainScreenHeaders & TPointsContainer): JSX.Element {
+function MainScreenHeaders({setCurrentCity, points} : TMainScreenHeaders & TPointsContainer): JSX.Element {
+  const [currentCityName, setCurrentCityName] = useState<string>(DEFAULT_CITY_NAME);
   return (
     <section className="locations container">
       <ul className="locations__list tabs__list">
@@ -19,9 +21,9 @@ function MainScreenHeaders({currentCityName, setCurrentCityName, setCurrentCity,
               className={`locations__item-link tabs__item ${(currentCityName === city) && CITY_CLASS_ACTIVE}`}
               to="#"
               onClick={() => {
-                setCurrentCityName(city);
-                const currentCity = points.find((point) => point.city.name === currentCityName)?.city;
+                const currentCity = points.find((point) => point.city.name === city)?.city;
                 setCurrentCity(currentCity);
+                setCurrentCityName(city);
               }}
             >
               <span>{city}</span>

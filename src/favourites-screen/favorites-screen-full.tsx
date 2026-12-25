@@ -4,6 +4,10 @@ import Header from '../header/header';
 import FavoritesScreenCards from './favorites-screen-cards';
 
 function FavoritesScreenFull({points}: TPointsContainer): JSX.Element {
+  const favoritePoints = points.filter((point) => point.isFavorite);
+  const favoriteCities = favoritePoints.map((point) => point.city.name);
+  // const currentFavoritePoints = favoritePoints.filter((point) => point.city.name === favoriteCities);
+  console.log(favoriteCities);
   return (
     <div className="page">
       <Helmet>

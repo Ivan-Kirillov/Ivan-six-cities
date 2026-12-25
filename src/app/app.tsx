@@ -1,7 +1,7 @@
 import { Route, BrowserRouter, Routes } from 'react-router-dom';
 import { AppRoute, AuthorizationStatus } from '../const';
 import { HelmetProvider } from 'react-helmet-async';
-import { TOffersCount, TIsAuth, THasFavoritesOffers } from '../types/types-components';
+import { OffersCountInterface, IsAuthInterface, HasFavoritesOffersInterface } from '../types/types-components';
 import type { TReviews, TPointsContainer, TPoint, TCity } from '../types/types-mock';
 import MainScreen from '../main-screen/main-screen';
 import FavouritesScreen from '../favourites-screen/favourites-screen';
@@ -12,19 +12,17 @@ import PrivateRoute from '../private-route/private-route';
 import { DEFAULT_CITY_NAME } from '../mock/cities';
 import { useState } from 'react';
 
-interface TAppProps extends
-TReviews,
-TOffersCount,
-TIsAuth,
-THasFavoritesOffers,
-TPointsContainer
-{}
+interface AppPropsInterface extends
+  TReviews,
+  OffersCountInterface,
+  IsAuthInterface,
+  HasFavoritesOffersInterface,
+  TPointsContainer { }
 
-function App({ offersCount, isAuth, hasFavoritesOffers, points, reviews }: TAppProps): JSX.Element {
+function App({ offersCount, isAuth, hasFavoritesOffers, points, reviews }: AppPropsInterface): JSX.Element {
   const defaultPoint: TPoint | undefined = points?.find((point: TPoint) => point.city.name === DEFAULT_CITY_NAME);
   const defaultCity: TCity | undefined = defaultPoint?.city;
   const [currentCity, setCurrentCity] = useState<TCity | undefined>(defaultCity);
-  const [currentCityName, setCurrentCityName] = useState<string>(DEFAULT_CITY_NAME);
 
   return (
     <HelmetProvider>
@@ -36,9 +34,7 @@ function App({ offersCount, isAuth, hasFavoritesOffers, points, reviews }: TAppP
               <MainScreen
                 offersCount={offersCount}
                 points={points}
-                currentCityName={currentCityName}
                 setCurrentCity={setCurrentCity}
-                setCurrentCityName={setCurrentCityName}
                 currentCity={currentCity}
               />
             }
