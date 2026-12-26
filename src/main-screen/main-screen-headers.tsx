@@ -1,16 +1,17 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { useAppSelector } from '../hooks';
 import { CITIES } from '../mock/cities';
 import { DEFAULT_CITY_NAME } from '../mock/cities';
 import { CITY_CLASS_ACTIVE } from '../const';
-import { TPointsContainer } from '../types/types-mock';
 import { TCity } from '../types/types-mock';
 
 type TMainScreenHeaders = {
   setCurrentCity: (param: TCity | undefined) => void;
 }
 
-function MainScreenHeaders({setCurrentCity, points} : TMainScreenHeaders & TPointsContainer): JSX.Element {
+function MainScreenHeaders({setCurrentCity} : TMainScreenHeaders): JSX.Element {
+  const points = useAppSelector((state) => state.points);
   const [currentCityName, setCurrentCityName] = useState<string>(DEFAULT_CITY_NAME);
   return (
     <section className="locations container">

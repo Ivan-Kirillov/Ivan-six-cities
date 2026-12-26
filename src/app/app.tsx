@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Route, BrowserRouter, Routes } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
+import { useAppSelector } from '../hooks';
 import { AppRoute, AuthorizationStatus } from '../const';
 import PrivateRoute from '../private-route/private-route';
 import { DEFAULT_CITY_NAME } from '../mock/cities';
@@ -9,17 +10,16 @@ import FavouritesScreen from '../favourites-screen/favourites-screen';
 import LoginScreen from '../login-screen/login-screen';
 import OffersScreen from '../offers-screen/offers-screen';
 import NotFoundScreen from '../not-found-screen/not-found-screen';
-import { OffersCountInterface, IsAuthInterface, HasFavoritesOffersInterface } from '../types/types-components';
-import type { TReviews, TPointsContainer, TPoint, TCity } from '../types/types-mock';
+import { IsAuthInterface, HasFavoritesOffersInterface } from '../types/types-components';
+import type { TReviews, TPoint, TCity } from '../types/types-mock';
 
 interface AppPropsInterface extends
   TReviews,
-  OffersCountInterface,
   IsAuthInterface,
-  HasFavoritesOffersInterface,
-  TPointsContainer { }
+  HasFavoritesOffersInterface{ }
 
-function App({ offersCount, isAuth, hasFavoritesOffers, points, reviews }: AppPropsInterface): JSX.Element {
+function App({ isAuth, hasFavoritesOffers, reviews }: AppPropsInterface): JSX.Element {
+  const points = useAppSelector((state) => state.points);
   const defaultPoint: TPoint | undefined = points?.find((point: TPoint) => point.city.name === DEFAULT_CITY_NAME);
   const defaultCity: TCity | undefined = defaultPoint?.city;
   const [currentCity, setCurrentCity] = useState<TCity | undefined>(defaultCity);
@@ -32,8 +32,6 @@ function App({ offersCount, isAuth, hasFavoritesOffers, points, reviews }: AppPr
             path={AppRoute.Root}
             element={
               <MainScreen
-                offersCount={offersCount}
-                points={points}
                 setCurrentCity={setCurrentCity}
                 currentCity={currentCity}
               />
@@ -48,7 +46,6 @@ function App({ offersCount, isAuth, hasFavoritesOffers, points, reviews }: AppPr
             element={
               <OffersScreen
                 isAuth={isAuth}
-                points={points}
                 reviews={reviews}
                 currentCity={currentCity}
               />
@@ -60,7 +57,7 @@ function App({ offersCount, isAuth, hasFavoritesOffers, points, reviews }: AppPr
               <PrivateRoute
                 authorizationStatus={AuthorizationStatus.Auth}
               >
-                <FavouritesScreen hasFavoritesOffers={hasFavoritesOffers} points={points} />
+                <FavouritesScreen hasFavoritesOffers={hasFavoritesOffers} />
               </PrivateRoute>
             }
           />

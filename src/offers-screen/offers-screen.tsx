@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Helmet } from 'react-helmet-async';
+import { useAppSelector } from '../hooks';
 import { SrcImage, offerInsideDescriptions } from '../mock/offers';
 import { OFFERS_PAGE_MAP, OFFERS_CARDS_CLASSNAME, MAX_NEAR_OFFERS } from '../const';
 import Header from '../header/header';
@@ -8,14 +9,16 @@ import Cards from '../cards/cards';
 import OfferScreenReviewsList from './offer-screen-reviews-list';
 import Map from '../map/map';
 import type { IsAuthInterface } from '../types/types-components';
-import type { TCity, TPoint, TPointsContainer } from '../types/types-mock';
+import type { TCity, TPoint } from '../types/types-mock';
 import type { TReviews } from '../types/types-mock';
 
-type TOffersProps = IsAuthInterface & TPointsContainer & TReviews & {
+type TOffersProps = IsAuthInterface & TReviews & {
   currentCity: TCity | undefined;
 };
 
-function OffersScreen({ isAuth, points, currentCity, reviews }: TOffersProps): JSX.Element {
+function OffersScreen({ isAuth, currentCity, reviews }: TOffersProps): JSX.Element {
+  const points = useAppSelector((state) => state.points);
+
   const [selectedPoint, setSelectedPoint] = useState<TPoint | undefined>(
     undefined
   );

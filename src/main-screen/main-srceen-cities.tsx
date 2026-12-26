@@ -1,15 +1,17 @@
 import { useState } from 'react';
+import { useAppSelector } from '../hooks';
 import { MAIN_PAGE_MAP, MAIN_CARDS_CLASSNAME } from '../const';
 import Cards from '../cards/cards';
 import Map from '../map/map';
-import type { TPointsContainer, TPoint, TCity } from '../types/types-mock';
+import type { TPoint, TCity } from '../types/types-mock';
 
 
-type TMainProps = TPointsContainer & {
+type TMainProps = {
   currentCity: TCity | undefined;
 };
 
-function MainScreenCities({ currentCity, points }: TMainProps): JSX.Element {
+function MainScreenCities({ currentCity }: TMainProps): JSX.Element {
+  const points = useAppSelector((state) => state.points);
   const [selectedPoint, setSelectedPoint] = useState<TPoint | undefined>(
     undefined
   );
