@@ -39,11 +39,9 @@ function Map({ currentCity, points, selectedPoint, className }: MapProps): JSX.E
 
   useEffect(() => {
     if (map && currentCity) {
-      const currentPoints: (TPoint | undefined)[] = points.map((point) => {
-        if(point.city.name === currentCity.name) {
-          return point;
-        }
-      });
+      const currentPoints: (TPoint | undefined)[] = points.filter((point) =>
+        point.city.name === currentCity.name
+      );
       currentPoints.forEach((point) => {
         leaflet.marker({
           lat: point?.location.latitude || 0,
