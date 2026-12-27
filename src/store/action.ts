@@ -3,5 +3,5 @@ import { TCity, TPoint } from '../types/types-mock';
 
 export const getPoints = createAction('main/getPoints');
 export const changeCity = createAction<{currentCity: TCity | undefined}>('main/changeCity');
-export const changePointsOrder = createAction<{newPoints: TPoint[] }>('main/changePointsOrder');
+export const changePointsOrder = createAction<TPoint[]>('main/changePointsOrder');
 

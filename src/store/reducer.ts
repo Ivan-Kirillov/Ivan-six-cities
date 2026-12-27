@@ -22,7 +22,7 @@ const reducer = createReducer(initialState, (builder) => {
       state.points = POINTS;
     })
     .addCase(changePointsOrder, (state, action) => {
-      state.points = action.payload.newPoints;
+      state.points = action.payload;
     })
     .addCase(changeCity, (state, action) => {
       state.currentCity = action.payload.currentCity;

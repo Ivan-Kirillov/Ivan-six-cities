@@ -4,7 +4,7 @@ export const POINTS = [
     'id': '6af6f711-c28d-4121-82cd-e0b462a27f001',
     'title': 'Beautiful & luxurious studio at great location',
     'type': 'apartment',
-    'price': 150,
+    'price': 50,
     'city': {
       'name': 'Amsterdam',
       'location': {
@@ -100,7 +100,7 @@ export const POINTS = [
     'id': '6af6f711-c28d-4121-82cd-e0b462a27f005',
     'title': 'Прелесно',
     'type': 'apartment',
-    'price': 150,
+    'price': 50,
     'city': {
       'name': 'Paris',
       'location': {
@@ -196,7 +196,7 @@ export const POINTS = [
     'id': '6af6f711-c28d-4121-82cd-e0b462a27f009',
     'title': 'Тайтл на 10 баллов',
     'type': 'apartment',
-    'price': 150,
+    'price': 50,
     'city': {
       'name': 'Cologne',
       'location': {
@@ -292,7 +292,7 @@ export const POINTS = [
     'id': '6af6f711-c28d-4121-82cd-e0b462a27f0013',
     'title': 'Тайтл на 14 баллов',
     'type': 'apartment',
-    'price': 150,
+    'price': 50,
     'city': {
       'name': 'Brussels',
       'location': {
@@ -388,7 +388,7 @@ export const POINTS = [
     'id': '6af6f711-c28d-4121-82cd-e0b462a27f0017',
     'title': 'Тайтл на 18 баллов',
     'type': 'apartment',
-    'price': 150,
+    'price': 50,
     'city': {
       'name': 'Hamburg',
       'location': {
@@ -484,7 +484,7 @@ export const POINTS = [
     'id': '6af6f711-c28d-4121-82cd-e0b462a27f0021',
     'title': 'Тайтл на 22 баллов',
     'type': 'apartment',
-    'price': 150,
+    'price': 50,
     'city': {
       'name': 'Dusseldorf',
       'location': {

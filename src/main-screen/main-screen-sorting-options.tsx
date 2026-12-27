@@ -17,21 +17,19 @@ function MainScreenSortingOptions(): JSX.Element {
         </svg>
       </span>
       <ul className="places__options places__options--custom places__options--opened">
-        {options.map((currentOption) => {
-          const newPoints = currentOption.sort(points);
-          return (
-            <li key={currentOption.label}
-              className={`places__option ${(currentOption.label === currentOptionName) && OPTION_CLASS_ACTIVE}`}
-              tabIndex={0}
-              onClick={() => {
-                dispatch(changePointsOrder({newPoints}));
-                setCurrentOptionName(currentOption.label);
-              }}
-            >
-              {currentOption.label}
-            </li>
-          );
-        })}
+        {options.map((currentOption) => (
+          <li key={currentOption.label}
+            className={`places__option ${(currentOption.label === currentOptionName) && OPTION_CLASS_ACTIVE}`}
+            tabIndex={0}
+            onClick={() => {
+              dispatch(changePointsOrder(currentOption.sort(points)));
+              setCurrentOptionName(currentOption.label);
+            }}
+          >
+            {currentOption.label}
+          </li>
+        )
+        )}
       </ul>
     </form>
   );
