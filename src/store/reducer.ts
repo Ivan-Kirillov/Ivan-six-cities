@@ -8,7 +8,7 @@ import { getCurrentCity } from '../utils/utils';
 // const getCurrentCity = (points: TPoint[]) => points.find((point) => point.city.name === DEFAULT_CITY_NAME)?.city;
 type TinitialState = {
   points: TPoint[];
-  currentCity: TCity;
+  currentCity: TCity | undefined;
 }
 
 const initialState: TinitialState = {

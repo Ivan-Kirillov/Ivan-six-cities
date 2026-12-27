@@ -4,14 +4,8 @@ import MainScreenCities from './main-srceen-cities';
 import MainScreenEmptyCities from './main-screen-empty-cities';
 import MainScreenHeaders from './main-screen-headers';
 import Header from '../header/header';
-import { TCity } from '../types/types-mock';
 
-type TMainProps = {
-  setCurrentCity: (param: TCity | undefined) => void;
-  currentCity: TCity | undefined;
-}
-
-function MainScreen({ setCurrentCity, currentCity }: TMainProps): JSX.Element {
+function MainScreen(): JSX.Element {
   const points = useAppSelector((state) => state.points);
   return (
     <div className="page page--gray page--main">
@@ -22,12 +16,10 @@ function MainScreen({ setCurrentCity, currentCity }: TMainProps): JSX.Element {
       <main className="page__main page__main--index">
         <h1 className="visually-hidden">Cities</h1>
         <div className="tabs">
-          <MainScreenHeaders
-            setCurrentCity={setCurrentCity}
-          />
+          <MainScreenHeaders/>
         </div>
         <div className="cities">
-          {points.length ? <MainScreenCities currentCity={currentCity} /> : <MainScreenEmptyCities />}
+          {points.length ? <MainScreenCities /> : <MainScreenEmptyCities />}
         </div>
       </main>
     </div>

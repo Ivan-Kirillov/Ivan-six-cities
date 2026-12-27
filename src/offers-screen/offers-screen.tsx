@@ -9,14 +9,13 @@ import Cards from '../cards/cards';
 import OfferScreenReviewsList from './offer-screen-reviews-list';
 import Map from '../map/map';
 import type { IsAuthInterface } from '../types/types-components';
-import type { TCity, TPoint } from '../types/types-mock';
+import type { TPoint } from '../types/types-mock';
 import type { TReviews } from '../types/types-mock';
 
-type TOffersProps = IsAuthInterface & TReviews & {
-  currentCity: TCity | undefined;
-};
+type TOffersProps = IsAuthInterface & TReviews
 
-function OffersScreen({ isAuth, currentCity, reviews }: TOffersProps): JSX.Element {
+function OffersScreen({ isAuth, reviews }: TOffersProps): JSX.Element {
+  const currentCity = useAppSelector((state) => state.currentCity);
   const points = useAppSelector((state) => state.points);
 
   const [selectedPoint, setSelectedPoint] = useState<TPoint | undefined>(

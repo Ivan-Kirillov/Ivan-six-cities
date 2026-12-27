@@ -1,16 +1,15 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { useAppSelector } from '../hooks';
+import { useAppSelector, useAppDispatch } from '../hooks';
+import { changeCity } from '../store/action';
 import { CITIES } from '../mock/cities';
 import { DEFAULT_CITY_NAME } from '../mock/cities';
 import { CITY_CLASS_ACTIVE } from '../const';
-import { TCity } from '../types/types-mock';
+import { getCurrentCity } from '../utils/utils';
+import { TCity, TPoint } from '../types/types-mock';
 
-type TMainScreenHeaders = {
-  setCurrentCity: (param: TCity | undefined) => void;
-}
-
-function MainScreenHeaders({setCurrentCity} : TMainScreenHeaders): JSX.Element {
+function MainScreenHeaders(): JSX.Element {
+  const dispatch = useAppDispatch();
   const points = useAppSelector((state) => state.points);
   const [currentCityName, setCurrentCityName] = useState<string>(DEFAULT_CITY_NAME);
   return (
@@ -22,8 +21,8 @@ function MainScreenHeaders({setCurrentCity} : TMainScreenHeaders): JSX.Element {
               className={`locations__item-link tabs__item ${(currentCityName === city) && CITY_CLASS_ACTIVE}`}
               to="#"
               onClick={() => {
-                const currentCity = points.find((point) => point.city.name === city)?.city;
-                setCurrentCity(currentCity);
+                const currentCity = getCurrentCity<TPoint, TCity>(points, city);
+                dispatch(changeCity({currentCity}));
                 setCurrentCityName(city);
               }}
             >
