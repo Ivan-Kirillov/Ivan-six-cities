@@ -30,7 +30,7 @@ export const rating = [{
 {
   starsCount: 1,
   starsDescriprion: 'terribly'
-}];
+}] as const;
 
 export const URL_MARKER_DEFAULT =
   'img/pin.svg';
@@ -54,4 +54,8 @@ export const OFFERS_CARDS_CLASSNAME = 'near-places';
 
 export const CITY_CLASS_ACTIVE = 'tabs__item--active';
 
+export const OPTION_CLASS_ACTIVE = 'places__option--active';
 
+export const option = ['Popular', 'Price: low to high', 'Price: high to low', 'Top rated first'] as const;
+
+export const DEFAULT_OPTION_NAME = option[0];

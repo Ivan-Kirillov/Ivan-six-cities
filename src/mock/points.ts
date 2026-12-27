@@ -4,7 +4,7 @@ export const POINTS = [
     'id': '6af6f711-c28d-4121-82cd-e0b462a27f001',
     'title': 'Beautiful & luxurious studio at great location',
     'type': 'apartment',
-    'price': 120,
+    'price': 100,
     'city': {
       'name': 'Amsterdam',
       'location': {
@@ -20,7 +20,7 @@ export const POINTS = [
     },
     'isFavorite': true,
     'isPremium': false,
-    'rating': 4,
+    'rating': 1,
     'previewImage': 'img/room.jpg'
   },
   // Amster 2
@@ -28,7 +28,7 @@ export const POINTS = [
     'id': '6af6f711-c28d-4121-82cd-e0b462a27f002',
     'title': 'Великолепно',
     'type': 'apartment',
-    'price': 120,
+    'price': 110,
     'city': {
       'name': 'Amsterdam',
       'location': {
@@ -44,7 +44,7 @@ export const POINTS = [
     },
     'isFavorite': false,
     'isPremium': false,
-    'rating': 4,
+    'rating': 2,
     'previewImage': 'img/room.jpg'
   },
   // Amster 3
@@ -68,7 +68,7 @@ export const POINTS = [
     },
     'isFavorite': false,
     'isPremium': false,
-    'rating': 4,
+    'rating': 3,
     'previewImage': 'img/room.jpg'
   },
   // Amster 4
@@ -76,7 +76,7 @@ export const POINTS = [
     'id': '6af6f711-c28d-4121-82cd-e0b462a27f004',
     'title': 'Неописуемо',
     'type': 'apartment',
-    'price': 120,
+    'price': 130,
     'city': {
       'name': 'Amsterdam',
       'location': {
@@ -100,7 +100,7 @@ export const POINTS = [
     'id': '6af6f711-c28d-4121-82cd-e0b462a27f005',
     'title': 'Прелесно',
     'type': 'apartment',
-    'price': 120,
+    'price': 100,
     'city': {
       'name': 'Paris',
       'location': {
@@ -116,7 +116,7 @@ export const POINTS = [
     },
     'isFavorite': false,
     'isPremium': false,
-    'rating': 4,
+    'rating': 1,
     'previewImage': 'img/room.jpg'
   },
   // Paris 2
@@ -124,7 +124,7 @@ export const POINTS = [
     'id': '6af6f711-c28d-4121-82cd-e0b462a27f006',
     'title': 'Круто',
     'type': 'apartment',
-    'price': 120,
+    'price': 110,
     'city': {
       'name': 'Paris',
       'location': {
@@ -140,7 +140,7 @@ export const POINTS = [
     },
     'isFavorite': false,
     'isPremium': false,
-    'rating': 4,
+    'rating': 2,
     'previewImage': 'img/room.jpg'
   },
   // Paris 3
@@ -164,7 +164,7 @@ export const POINTS = [
     },
     'isFavorite': false,
     'isPremium': false,
-    'rating': 4,
+    'rating': 3,
     'previewImage': 'img/room.jpg'
   },
   // Paris 4
@@ -172,7 +172,7 @@ export const POINTS = [
     'id': '6af6f711-c28d-4121-82cd-e0b462a27f008',
     'title': 'Тайтл на 9 баллов',
     'type': 'apartment',
-    'price': 120,
+    'price': 130,
     'city': {
       'name': 'Paris',
       'location': {
@@ -196,7 +196,7 @@ export const POINTS = [
     'id': '6af6f711-c28d-4121-82cd-e0b462a27f009',
     'title': 'Тайтл на 10 баллов',
     'type': 'apartment',
-    'price': 120,
+    'price': 100,
     'city': {
       'name': 'Cologne',
       'location': {
@@ -212,7 +212,7 @@ export const POINTS = [
     },
     'isFavorite': false,
     'isPremium': false,
-    'rating': 4,
+    'rating': 1,
     'previewImage': 'img/room.jpg'
   },
   // Cologne 2
@@ -220,7 +220,7 @@ export const POINTS = [
     'id': '6af6f711-c28d-4121-82cd-e0b462a27f0010',
     'title': 'Тайтл на 11 баллов',
     'type': 'apartment',
-    'price': 120,
+    'price': 110,
     'city': {
       'name': 'Cologne',
       'location': {
@@ -236,7 +236,7 @@ export const POINTS = [
     },
     'isFavorite': false,
     'isPremium': false,
-    'rating': 4,
+    'rating': 2,
     'previewImage': 'img/room.jpg'
   },
   // Cologne 3
@@ -260,7 +260,7 @@ export const POINTS = [
     },
     'isFavorite': false,
     'isPremium': false,
-    'rating': 4,
+    'rating': 3,
     'previewImage': 'img/room.jpg'
   },
   // Cologne 4
@@ -268,7 +268,7 @@ export const POINTS = [
     'id': '6af6f711-c28d-4121-82cd-e0b462a27f0012',
     'title': 'Тайтл на 13 баллов',
     'type': 'apartment',
-    'price': 120,
+    'price': 130,
     'city': {
       'name': 'Cologne',
       'location': {
@@ -292,7 +292,7 @@ export const POINTS = [
     'id': '6af6f711-c28d-4121-82cd-e0b462a27f0013',
     'title': 'Тайтл на 14 баллов',
     'type': 'apartment',
-    'price': 120,
+    'price': 100,
     'city': {
       'name': 'Brussels',
       'location': {
@@ -308,7 +308,7 @@ export const POINTS = [
     },
     'isFavorite': false,
     'isPremium': false,
-    'rating': 4,
+    'rating': 1,
     'previewImage': 'img/room.jpg'
   },
   // Brussels 2
@@ -316,7 +316,7 @@ export const POINTS = [
     'id': '6af6f711-c28d-4121-82cd-e0b462a27f0014',
     'title': 'Тайтл на 15 баллов',
     'type': 'apartment',
-    'price': 120,
+    'price': 110,
     'city': {
       'name': 'Brussels',
       'location': {
@@ -332,7 +332,7 @@ export const POINTS = [
     },
     'isFavorite': false,
     'isPremium': false,
-    'rating': 4,
+    'rating': 2,
     'previewImage': 'img/room.jpg'
   },
   // Brussels 3
@@ -356,7 +356,7 @@ export const POINTS = [
     },
     'isFavorite': false,
     'isPremium': false,
-    'rating': 4,
+    'rating': 3,
     'previewImage': 'img/room.jpg'
   },
   // Brussels 4
@@ -364,7 +364,7 @@ export const POINTS = [
     'id': '6af6f711-c28d-4121-82cd-e0b462a27f0016',
     'title': 'Тайтл на 17 баллов',
     'type': 'apartment',
-    'price': 120,
+    'price': 130,
     'city': {
       'name': 'Brussels',
       'location': {
@@ -388,7 +388,7 @@ export const POINTS = [
     'id': '6af6f711-c28d-4121-82cd-e0b462a27f0017',
     'title': 'Тайтл на 18 баллов',
     'type': 'apartment',
-    'price': 120,
+    'price': 100,
     'city': {
       'name': 'Hamburg',
       'location': {
@@ -404,7 +404,7 @@ export const POINTS = [
     },
     'isFavorite': false,
     'isPremium': false,
-    'rating': 4,
+    'rating': 1,
     'previewImage': 'img/room.jpg'
   },
   // Hamburg 2
@@ -412,7 +412,7 @@ export const POINTS = [
     'id': '6af6f711-c28d-4121-82cd-e0b462a27f0018',
     'title': 'Тайтл на 19 баллов',
     'type': 'apartment',
-    'price': 120,
+    'price': 110,
     'city': {
       'name': 'Hamburg',
       'location': {
@@ -428,7 +428,7 @@ export const POINTS = [
     },
     'isFavorite': false,
     'isPremium': false,
-    'rating': 4,
+    'rating': 2,
     'previewImage': 'img/room.jpg'
   },
   // Hamburg 3
@@ -452,7 +452,7 @@ export const POINTS = [
     },
     'isFavorite': false,
     'isPremium': false,
-    'rating': 4,
+    'rating': 3,
     'previewImage': 'img/room.jpg'
   },
   // Hamburg 4
@@ -460,7 +460,7 @@ export const POINTS = [
     'id': '6af6f711-c28d-4121-82cd-e0b462a27f0020',
     'title': 'Тайтл на 21 баллов',
     'type': 'apartment',
-    'price': 120,
+    'price': 130,
     'city': {
       'name': 'Hamburg',
       'location': {
@@ -484,7 +484,7 @@ export const POINTS = [
     'id': '6af6f711-c28d-4121-82cd-e0b462a27f0021',
     'title': 'Тайтл на 22 баллов',
     'type': 'apartment',
-    'price': 120,
+    'price': 100,
     'city': {
       'name': 'Dusseldorf',
       'location': {
@@ -500,7 +500,7 @@ export const POINTS = [
     },
     'isFavorite': false,
     'isPremium': false,
-    'rating': 4,
+    'rating': 1,
     'previewImage': 'img/room.jpg'
   },
   // Dusseldorf 2
@@ -508,7 +508,7 @@ export const POINTS = [
     'id': '6af6f711-c28d-4121-82cd-e0b462a27f0022',
     'title': 'Тайтл на 23 баллов',
     'type': 'apartment',
-    'price': 120,
+    'price': 110,
     'city': {
       'name': 'Dusseldorf',
       'location': {
@@ -524,7 +524,7 @@ export const POINTS = [
     },
     'isFavorite': false,
     'isPremium': false,
-    'rating': 4,
+    'rating': 2,
     'previewImage': 'img/room.jpg'
   },
   // Dusseldorf 3
@@ -548,7 +548,7 @@ export const POINTS = [
     },
     'isFavorite': false,
     'isPremium': false,
-    'rating': 4,
+    'rating': 3,
     'previewImage': 'img/room.jpg'
   },
   // Dusseldorf 4
@@ -556,7 +556,7 @@ export const POINTS = [
     'id': '6af6f711-c28d-4121-82cd-e0b462a27f0024',
     'title': 'Тайтл на 25 баллов',
     'type': 'apartment',
-    'price': 120,
+    'price': 130,
     'city': {
       'name': 'Dusseldorf',
       'location': {
