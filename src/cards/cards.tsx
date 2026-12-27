@@ -1,6 +1,6 @@
 import { MouseEvent } from 'react';
 import { Link } from 'react-router-dom';
-import { AppRoute } from '../const';
+import { AppRoute } from '../const/const';
 import type { TCity, TPointsContainer } from '../types/types-mock';
 
 type TCardsProps = {

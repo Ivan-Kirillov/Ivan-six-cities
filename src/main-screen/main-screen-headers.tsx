@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { useAppSelector, useAppDispatch } from '../hooks';
 import { changeCity } from '../store/action';
+import { useAppSelector, useAppDispatch } from '../hooks';
 import { CITIES } from '../mock/cities';
 import { DEFAULT_CITY_NAME } from '../mock/cities';
-import { CITY_CLASS_ACTIVE } from '../const';
+import { CITY_CLASS_ACTIVE } from '../const/const-main';
 import { getCurrentCity } from '../utils/utils';
 import { TCity, TPoint } from '../types/types-mock';
 
@@ -22,7 +22,7 @@ function MainScreenHeaders(): JSX.Element {
               to="#"
               onClick={() => {
                 const currentCity = getCurrentCity<TPoint, TCity>(points, city);
-                dispatch(changeCity({currentCity}));
+                dispatch(changeCity({ currentCity }));
                 setCurrentCityName(city);
               }}
             >

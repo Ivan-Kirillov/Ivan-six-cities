@@ -1,8 +1,8 @@
 import { Route, BrowserRouter, Routes } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
-import { useAppDispatch } from '../hooks';
 import { getPoints } from '../store/action';
-import { AppRoute, AuthorizationStatus } from '../const';
+import { useAppDispatch } from '../hooks';
+import { AppRoute, AuthorizationStatus } from '../const/const';
 import PrivateRoute from '../private-route/private-route';
 import MainScreen from '../main-screen/main-screen';
 import FavouritesScreen from '../favourites-screen/favourites-screen';
@@ -15,7 +15,7 @@ import type { TReviews } from '../types/types-mock';
 interface AppPropsInterface extends
   TReviews,
   IsAuthInterface,
-  HasFavoritesOffersInterface{ }
+  HasFavoritesOffersInterface { }
 
 function App({ isAuth, hasFavoritesOffers, reviews }: AppPropsInterface): JSX.Element {
   const dispatch = useAppDispatch();
@@ -28,7 +28,7 @@ function App({ isAuth, hasFavoritesOffers, reviews }: AppPropsInterface): JSX.El
           <Route
             path={AppRoute.Root}
             element={
-              <MainScreen/>
+              <MainScreen />
             }
           />
           <Route

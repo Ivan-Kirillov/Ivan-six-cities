@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useAppSelector } from '../hooks';
-import { MAIN_PAGE_MAP, MAIN_CARDS_CLASSNAME } from '../const';
+import { MAIN_CARDS_CLASSNAME } from '../const/const-main';
+import { MAIN_PAGE_MAP } from '../const/const-map';
 import Cards from '../cards/cards';
 import Map from '../map/map';
 import MainScreenSortingOptions from './main-screen-sorting-options';
@@ -27,7 +28,7 @@ function MainScreenCities(): JSX.Element {
       <section className="cities__places places">
         <h2 className="visually-hidden">Places</h2>
         <b className="places__found">{offersCount} places to stay in {currentCity?.name}</b>
-        <MainScreenSortingOptions/>
+        <MainScreenSortingOptions />
         <div className="cities__places-list places__list tabs__content">
           <div className="cities__places-list places__list tabs__content">
             <Cards

@@ -116,7 +116,7 @@ export const POINTS = [
     },
     'isFavorite': false,
     'isPremium': false,
-    'rating': 1,
+    'rating': 5,
     'previewImage': 'img/room.jpg'
   },
   // Paris 2
@@ -212,7 +212,7 @@ export const POINTS = [
     },
     'isFavorite': false,
     'isPremium': false,
-    'rating': 1,
+    'rating': 6,
     'previewImage': 'img/room.jpg'
   },
   // Cologne 2
@@ -308,7 +308,7 @@ export const POINTS = [
     },
     'isFavorite': false,
     'isPremium': false,
-    'rating': 1,
+    'rating': 9,
     'previewImage': 'img/room.jpg'
   },
   // Brussels 2
@@ -356,7 +356,7 @@ export const POINTS = [
     },
     'isFavorite': false,
     'isPremium': false,
-    'rating': 3,
+    'rating': 7,
     'previewImage': 'img/room.jpg'
   },
   // Brussels 4
@@ -452,7 +452,7 @@ export const POINTS = [
     },
     'isFavorite': false,
     'isPremium': false,
-    'rating': 3,
+    'rating': 9,
     'previewImage': 'img/room.jpg'
   },
   // Hamburg 4
@@ -548,7 +548,7 @@ export const POINTS = [
     },
     'isFavorite': false,
     'isPremium': false,
-    'rating': 3,
+    'rating': 7,
     'previewImage': 'img/room.jpg'
   },
   // Dusseldorf 4

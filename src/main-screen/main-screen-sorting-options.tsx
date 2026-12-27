@@ -1,10 +1,10 @@
 import { useState } from 'react';
-import { useAppDispatch } from '../hooks';
 import { changePointsOrder } from '../store/action';
-import { OPTION_CLASS_ACTIVE, option, DEFAULT_OPTION_NAME } from '../const';
-import { sortHightToLow } from '../utils/utils';
+import { useAppDispatch, useAppSelector } from '../hooks';
+import { OPTION_CLASS_ACTIVE, options, DEFAULT_OPTION_NAME} from '../const/const-main';
 
 function MainScreenSortingOptions(): JSX.Element {
+  const points = useAppSelector((state) => state.points);
   const dispatch = useAppDispatch();
   const [currentOptionName, setCurrentOptionName] = useState<string>(DEFAULT_OPTION_NAME);
   return (
@@ -17,18 +17,21 @@ function MainScreenSortingOptions(): JSX.Element {
         </svg>
       </span>
       <ul className="places__options places__options--custom places__options--opened">
-        {option.map((currentOption: string) => (
-          <li key={1}
-            className={`places__option ${(currentOption === currentOptionName) && OPTION_CLASS_ACTIVE}`}
-            tabIndex={0}
-            onClick={() => {
-              dispatch(changePointsOrder({sortHightToLow}));
-              setCurrentOptionName(currentOption);
-            }}
-          >
-            {currentOption}
-          </li>
-        ))}
+        {options.map((currentOption) => {
+          const newPoints = currentOption.sort(points);
+          return (
+            <li key={currentOption.label}
+              className={`places__option ${(currentOption.label === currentOptionName) && OPTION_CLASS_ACTIVE}`}
+              tabIndex={0}
+              onClick={() => {
+                dispatch(changePointsOrder({newPoints}));
+                setCurrentOptionName(currentOption.label);
+              }}
+            >
+              {currentOption.label}
+            </li>
+          );
+        })}
       </ul>
     </form>
   );

@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
-import { AppRoute } from '../const';
-import type { TPointsContainer} from '../types/types-mock';
+import { AppRoute } from '../const/const';
+import type { TPointsContainer } from '../types/types-mock';
 
 function FavoritesScreenCards({ points }: TPointsContainer): JSX.Element {
   return (
@@ -9,7 +9,7 @@ function FavoritesScreenCards({ points }: TPointsContainer): JSX.Element {
         <article key={point.id} className="favorites__card place-card">
           <div className="favorites__image-wrapper place-card__image-wrapper">
             <Link to={AppRoute.Offer}>
-              <img className="place-card__image" src={point.previewImage} width="150" height="110" alt="Place image"/>
+              <img className="place-card__image" src={point.previewImage} width="150" height="110" alt="Place image" />
             </Link>
           </div>
           <div className="favorites__card-info place-card__info">
@@ -27,7 +27,7 @@ function FavoritesScreenCards({ points }: TPointsContainer): JSX.Element {
             </div>
             <div className="place-card__rating rating">
               <div className="place-card__stars rating__stars">
-                <span style={{width: '100%'}}></span>
+                <span style={{ width: '100%' }}></span>
                 <span className="visually-hidden">Rating</span>
               </div>
             </div>

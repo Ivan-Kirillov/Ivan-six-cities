@@ -1,5 +1,5 @@
 import { Fragment, ReactEventHandler, useState } from 'react';
-import { rating } from '../const';
+import { rating } from '../const/const';
 
 type TChangeHandler = ReactEventHandler<HTMLInputElement | HTMLTextAreaElement>;
 

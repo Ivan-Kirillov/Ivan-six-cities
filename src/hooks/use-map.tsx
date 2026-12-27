@@ -1,6 +1,6 @@
-import {useEffect, useState, MutableRefObject, useRef} from 'react';
-import {Map, TileLayer} from 'leaflet';
-import { TILE_LAYER_URL_PATTERN, TILE_LAYER_ATTRIBUTION } from '../const';
+import { useEffect, useState, MutableRefObject, useRef } from 'react';
+import { Map, TileLayer } from 'leaflet';
+import { TILE_LAYER_URL_PATTERN, TILE_LAYER_ATTRIBUTION } from '../const/const-map';
 import { TCity } from '../types/types-mock';
 
 function useMap(
@@ -24,7 +24,7 @@ function useMap(
         TILE_LAYER_URL_PATTERN,
         {
           attribution:
-          TILE_LAYER_ATTRIBUTION
+            TILE_LAYER_ATTRIBUTION
         }
       );
 
