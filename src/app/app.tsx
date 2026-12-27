@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { Route, BrowserRouter, Routes } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
-import { useAppSelector } from '../hooks';
+import { useAppSelector, useAppDispatch } from '../hooks';
+import { getPoints } from '../store/action';
 import { AppRoute, AuthorizationStatus } from '../const';
 import PrivateRoute from '../private-route/private-route';
 import { DEFAULT_CITY_NAME } from '../mock/cities';
@@ -19,6 +20,8 @@ interface AppPropsInterface extends
   HasFavoritesOffersInterface{ }
 
 function App({ isAuth, hasFavoritesOffers, reviews }: AppPropsInterface): JSX.Element {
+  const dispatch = useAppDispatch();
+  dispatch(getPoints());
   const points = useAppSelector((state) => state.points);
   const defaultPoint: TPoint | undefined = points?.find((point: TPoint) => point.city.name === DEFAULT_CITY_NAME);
   const defaultCity: TCity | undefined = defaultPoint?.city;

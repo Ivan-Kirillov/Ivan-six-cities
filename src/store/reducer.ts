@@ -2,13 +2,18 @@ import {createReducer} from '@reduxjs/toolkit';
 import {changeCity, getPoints} from './action';
 import { DEFAULT_CITY_NAME } from '../mock/cities';
 import { POINTS } from '../mock/points';
-import { TPoint } from '../types/types-mock';
+import { TPoint, TCity } from '../types/types-mock';
+import { getCurrentCity } from '../utils/utils';
 
-const getCurrentCity = (points: TPoint[]) => points.find((point) => point.city.name === DEFAULT_CITY_NAME)?.city;
+// const getCurrentCity = (points: TPoint[]) => points.find((point) => point.city.name === DEFAULT_CITY_NAME)?.city;
+type TinitialState = {
+  points: TPoint[];
+  currentCity: TCity;
+}
 
-const initialState = {
-  points: POINTS,
-  currentCity: getCurrentCity(POINTS),
+const initialState: TinitialState = {
+  points: [],
+  currentCity: getCurrentCity<TPoint, TCity>(POINTS, DEFAULT_CITY_NAME),
 };
 
 const reducer = createReducer(initialState, (builder) => {
