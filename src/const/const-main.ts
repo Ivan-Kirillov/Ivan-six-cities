@@ -1,4 +1,4 @@
-import { TPoint } from '../types/types-mock';
+import type { TPoint } from '../types/types-mock';
 
 export const CITY_CLASS_ACTIVE = 'tabs__item--active';
 

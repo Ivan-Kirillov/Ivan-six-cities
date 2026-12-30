@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom';
 import { AppRoute } from '../const/const';
-import type { TPointsContainer } from '../types/types-mock';
+import type { IPointsContainer } from '../types/types-mock';
 
-function FavoritesScreenCards({ points }: TPointsContainer): JSX.Element {
+function FavoritesScreenCards({ points }: IPointsContainer): JSX.Element {
   return (
     <div className="favorites__places">
       {points.filter((point) => point.isFavorite).map((point) => (

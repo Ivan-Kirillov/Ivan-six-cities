@@ -5,7 +5,7 @@ import { useAppSelector, useAppDispatch } from '../hooks';
 import { CITIES } from '../mock/cities';
 import { DEFAULT_CITY_NAME } from '../mock/cities';
 import { CITY_CLASS_ACTIVE } from '../const/const-main';
-import { TPoint } from '../types/types-mock';
+import type { TPoint } from '../types/types-mock';
 
 function MainScreenHeaders(): JSX.Element {
   const dispatch = useAppDispatch();

@@ -19,9 +19,9 @@ function FavoritesScreenFull(): JSX.Element {
           <section className="favorites">
             <h1 className="favorites__title">Saved listing</h1>
             <ul className="favorites__list">
-              {favoriteCities.map((favoriteCity, index) =>
+              {favoriteCities.map((favoriteCity) =>
                 (
-                  <li key={favoritePoints[index].id} className="favorites__locations-items">
+                  <li key={favoriteCity} className="favorites__locations-items">
                     <div className="favorites__locations locations locations--current">
                       <div className="locations__item">
                         <a className="locations__item-link" href="#">

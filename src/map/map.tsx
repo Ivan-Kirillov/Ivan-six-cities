@@ -3,14 +3,14 @@ import leaflet from 'leaflet';
 import { Icon, LayerGroup } from 'leaflet';
 import useMap from '../hooks/use-map';
 import { URL_MARKER_DEFAULT, URL_MARKER_CURRENT } from '../const/const-map';
-import { TPoint, TPointsContainer, TCity } from '../types/types-mock';
+import type { TPoint, IPointsContainer, TCity } from '../types/types-mock';
 import 'leaflet/dist/leaflet.css';
 
 type MapProps = {
   selectedPoint?: TPoint | undefined;
   className: string;
   currentCity: TCity | undefined;
-} & TPointsContainer;
+} & IPointsContainer;
 
 const defaultCustomIcon = new Icon({
   iconUrl: URL_MARKER_DEFAULT,

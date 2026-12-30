@@ -1,7 +1,7 @@
 import { useEffect, useState, MutableRefObject, useRef } from 'react';
 import { Map, TileLayer } from 'leaflet';
 import { TILE_LAYER_URL_PATTERN, TILE_LAYER_ATTRIBUTION } from '../const/const-map';
-import { TCity } from '../types/types-mock';
+import type { TCity } from '../types/types-mock';
 
 function useMap(
   mapRef: MutableRefObject<HTMLElement | null>,

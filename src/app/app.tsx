@@ -9,13 +9,13 @@ import FavouritesScreen from '../favourites-screen/favourites-screen';
 import LoginScreen from '../login-screen/login-screen';
 import OffersScreen from '../offers-screen/offers-screen';
 import NotFoundScreen from '../not-found-screen/not-found-screen';
-import { IsAuthInterface, HasFavoritesOffersInterface } from '../types/types-components';
-import type { TReviews } from '../types/types-mock';
+import type { IIsAuth, IHasFavoritesOffers } from '../types/types-components';
+import type { IReviews } from '../types/types-mock';
 
 interface AppPropsInterface extends
-  TReviews,
-  IsAuthInterface,
-  HasFavoritesOffersInterface { }
+  IReviews,
+  IIsAuth,
+  IHasFavoritesOffers { }
 
 function App({ isAuth, hasFavoritesOffers, reviews }: AppPropsInterface): JSX.Element {
   const dispatch = useAppDispatch();

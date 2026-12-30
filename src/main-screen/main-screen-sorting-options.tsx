@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { changePointsOrder } from '../store/action';
 import { useAppDispatch, useAppSelector } from '../hooks';
 import { OPTION_CLASS_ACTIVE, options, DEFAULT_OPTION_NAME} from '../const/const-main';
+import classNames from 'classnames';
 
 function MainScreenSortingOptions(): JSX.Element {
   const points = useAppSelector((state) => state.points);
@@ -19,7 +20,7 @@ function MainScreenSortingOptions(): JSX.Element {
       <ul className="places__options places__options--custom places__options--opened">
         {options.map((currentOption) => (
           <li key={currentOption.label}
-            className={`places__option ${(currentOption.label === currentOptionName) && OPTION_CLASS_ACTIVE}`}
+            className={classNames('places__option', (currentOption.label === currentOptionName) && OPTION_CLASS_ACTIVE)}
             tabIndex={0}
             onClick={() => {
               dispatch(changePointsOrder(currentOption.sort(points)));

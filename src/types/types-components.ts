@@ -1,13 +1,13 @@
-export interface OffersCountInterface {
+export interface IOffersCount {
   offersCount?: number;
 }
 
-export interface IsAuthInterface {
+export interface IIsAuth {
   isAuth: boolean;
 }
 
-export interface HasFavoritesOffersInterface {
+export interface IHasFavoritesOffers {
   hasFavoritesOffers?: boolean;
 }
 
-export interface AppPropsInterface extends OffersCountInterface, IsAuthInterface, HasFavoritesOffersInterface { }
+export interface AppPropsInterface extends IOffersCount, IIsAuth, IHasFavoritesOffers { }
