@@ -1,11 +1,13 @@
 import { Helmet } from 'react-helmet-async';
-import { useAppSelector } from '../hooks';
 import Header from '../header/header';
 import FavoritesScreenCards from './favorites-screen-cards';
+import { TPoint } from '../types/types-mock';
 
-function FavoritesScreenFull(): JSX.Element {
-  const points = useAppSelector((state) => state.points);
-  const favoritePoints = points.filter((point) => point.isFavorite);
+type TFavoritesScreenFullProps = {
+  favoritePoints: TPoint[];
+}
+
+function FavoritesScreenFull({favoritePoints}: TFavoritesScreenFullProps): JSX.Element {
   const favoriteCities = favoritePoints.map((point) => point.city.name);
   const currentFavoritePoints = (favoriteCity: string) => favoritePoints.filter((point) => point.city.name === favoriteCity);
   return (

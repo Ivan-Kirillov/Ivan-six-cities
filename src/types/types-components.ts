@@ -6,8 +6,4 @@ export interface IIsAuth {
   isAuth: boolean;
 }
 
-export interface IHasFavoritesOffers {
-  hasFavoritesOffers?: boolean;
-}
-
-export interface AppPropsInterface extends IOffersCount, IIsAuth, IHasFavoritesOffers { }
+export interface AppPropsInterface extends IOffersCount, IIsAuth { }

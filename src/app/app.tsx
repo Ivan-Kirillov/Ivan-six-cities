@@ -1,25 +1,26 @@
 import { Route, BrowserRouter, Routes } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
-import { getPoints } from '../store/action';
-import { useAppDispatch } from '../hooks';
-import { AppRoute, AuthorizationStatus } from '../const/const';
+import { getPoints, requireAuthorization } from '../store/action';
+import { useAppDispatch, useAppSelector } from '../hooks';
+import { AppRoute } from '../const/const';
+import { AuthorizationStatus } from '../const/const-api';
 import PrivateRoute from '../private-route/private-route';
 import MainScreen from '../main-screen/main-screen';
 import FavouritesScreen from '../favourites-screen/favourites-screen';
 import LoginScreen from '../login-screen/login-screen';
 import OffersScreen from '../offers-screen/offers-screen';
 import NotFoundScreen from '../not-found-screen/not-found-screen';
-import type { IIsAuth, IHasFavoritesOffers } from '../types/types-components';
 import type { IReviews } from '../types/types-mock';
 
 interface AppPropsInterface extends
-  IReviews,
-  IIsAuth,
-  IHasFavoritesOffers { }
+  IReviews { }
 
-function App({ isAuth, hasFavoritesOffers, reviews }: AppPropsInterface): JSX.Element {
+function App({ reviews }: AppPropsInterface): JSX.Element {
   const dispatch = useAppDispatch();
   dispatch(getPoints());
+  dispatch(requireAuthorization(AuthorizationStatus.Auth));
+  const authorizationStatus = useAppSelector((state) => state.authorizationStatus);
+  const isAuth = authorizationStatus === AuthorizationStatus.Auth;
 
   return (
     <HelmetProvider>
@@ -48,9 +49,9 @@ function App({ isAuth, hasFavoritesOffers, reviews }: AppPropsInterface): JSX.El
             path={AppRoute.Favorites}
             element={
               <PrivateRoute
-                authorizationStatus={AuthorizationStatus.Auth}
+                isAuth={isAuth}
               >
-                <FavouritesScreen hasFavoritesOffers={hasFavoritesOffers} />
+                <FavouritesScreen/>
               </PrivateRoute>
             }
           />

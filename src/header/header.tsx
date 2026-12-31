@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { useAppSelector } from '../hooks';
 
 type HeaderProps = {
   isLoginPage?: boolean;
@@ -6,6 +7,8 @@ type HeaderProps = {
 }
 
 function Header({ isLoginPage = false, isAuth = true }: HeaderProps): JSX.Element {
+  const points = useAppSelector((state) => state.points);
+  const favoritePoints = points.filter((point) => point.isFavorite);
   return (
     <header className="header">
       <div className="container">
@@ -24,7 +27,7 @@ function Header({ isLoginPage = false, isAuth = true }: HeaderProps): JSX.Elemen
                         <div className="header__avatar-wrapper user__avatar-wrapper">
                         </div>
                         <span className="header__user-name user__name">Oliver.conner@gmail.com</span>
-                        <span className="header__favorite-count">3</span>
+                        <span className="header__favorite-count">{favoritePoints.length}</span>
                       </Link>
                     </li>
                     <li className="header__nav-item">

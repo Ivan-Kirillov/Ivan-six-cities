@@ -13,8 +13,6 @@ root.render(
   <React.StrictMode>
     <Provider store = {store}>
       <App
-        isAuth
-        hasFavoritesOffers
         reviews={REVIEWS}
       />
     </Provider>

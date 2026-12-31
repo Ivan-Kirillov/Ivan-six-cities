@@ -3,18 +3,18 @@ import { Helmet } from 'react-helmet-async';
 import { useAppSelector } from '../hooks';
 import { SrcImage, offerInsideDescriptions } from '../mock/offers';
 import { OFFERS_CARDS_CLASSNAME } from '../const/const';
-import { MAX_NEAR_OFFERS } from '../const/const-map';
-import { OFFERS_PAGE_MAP } from '../const/const-map';
+import { MAX_NEAR_OFFERS, OFFERS_PAGE_MAP } from '../const/const-map';
 import Header from '../header/header';
 import OffersScreenForm from './offers-screen-form';
 import Cards from '../cards/cards';
 import OfferScreenReviewsList from './offer-screen-reviews-list';
 import Map from '../map/map';
-import type { IIsAuth } from '../types/types-components';
 import type { TPoint } from '../types/types-mock';
 import type { IReviews } from '../types/types-mock';
 
-type TOffersProps = IIsAuth & IReviews
+type TOffersProps = IReviews & {
+  isAuth: boolean;
+}
 
 function OffersScreen({ isAuth, reviews }: TOffersProps): JSX.Element {
   const currentCity = useAppSelector((state) => state.currentCity);

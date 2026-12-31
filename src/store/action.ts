@@ -1,7 +1,11 @@
 import {createAction} from '@reduxjs/toolkit';
 import type { TCity, TPoint } from '../types/types-mock';
+import { TAuthorizationStatus } from '../types/types-state';
 
 export const getPoints = createAction('main/getPoints');
+
 export const changeCity = createAction<{currentCity: TCity | undefined}>('main/changeCity');
+
 export const changePointsOrder = createAction<TPoint[]>('main/changePointsOrder');
 
+export const requireAuthorization = createAction<TAuthorizationStatus[keyof TAuthorizationStatus]>('offer/requireAuthorization');
