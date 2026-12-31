@@ -6,6 +6,8 @@ export const getPoints = createAction('main/getPoints');
 
 export const getPoint = createAction('offer/getPoint');
 
+export const getReviews = createAction('offer/getReviews');
+
 export const changeCity = createAction<{currentCity: TCity | undefined}>('main/changeCity');
 
 export const changePointsOrder = createAction<TPoint[]>('main/changePointsOrder');

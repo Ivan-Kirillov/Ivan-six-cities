@@ -1,6 +1,11 @@
-import type { IReviews } from '../types/types-mock';
+import { getDateMonthYear, getRating } from '../utils/utls';
+import { useAppDispatch, useAppSelector } from '../hooks';
+import { getReviews } from '../store/action';
 
-function OfferScreenReviewsList({ reviews }: IReviews): JSX.Element {
+function OfferScreenReviewsList(): JSX.Element {
+  const dispatch = useAppDispatch();
+  dispatch(getReviews());
+  const reviews = useAppSelector((state) => state.reviews);
   return (
     <ul className="reviews__list">
       <h2 className="reviews__title">
@@ -12,26 +17,26 @@ function OfferScreenReviewsList({ reviews }: IReviews): JSX.Element {
             <div className="reviews__avatar-wrapper user__avatar-wrapper">
               <img
                 className="reviews__avatar user__avatar"
-                src={review.src}
+                src={review.user.avatarUrl}
                 width={54}
                 height={54}
                 alt="Reviews avatar"
               />
             </div>
-            <span className="reviews__user-name">{review.name}</span>
+            <span className="reviews__user-name">{review.user.name}</span>
           </div>
           <div className="reviews__info">
             <div className="reviews__rating rating">
               <div className="reviews__stars rating__stars">
-                <span style={{ width: '80%' }} />
+                <span style={{ width: `${getRating(review.rating)}%` }} />
                 <span className="visually-hidden">Rating</span>
               </div>
             </div>
             <p className="reviews__text">
-              {review.description}
+              {review.comment}
             </p>
-            <time className="reviews__time" dateTime={review.dateTime}>
-              {review.date}
+            <time className="reviews__time" dateTime={review.date}>
+              {getDateMonthYear(review.date)}
             </time>
           </div>
         </li>

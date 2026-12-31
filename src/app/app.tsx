@@ -10,12 +10,8 @@ import FavouritesScreen from '../favourites-screen/favourites-screen';
 import LoginScreen from '../login-screen/login-screen';
 import OffersScreen from '../offers-screen/offers-screen';
 import NotFoundScreen from '../not-found-screen/not-found-screen';
-import type { IReviews } from '../types/types-mock';
 
-interface AppPropsInterface extends
-  IReviews { }
-
-function App({ reviews }: AppPropsInterface): JSX.Element {
+function App(): JSX.Element {
   const dispatch = useAppDispatch();
   dispatch(getPoints());
   dispatch(requireAuthorization(AuthorizationStatus.Auth));
@@ -39,10 +35,7 @@ function App({ reviews }: AppPropsInterface): JSX.Element {
           <Route
             path={AppRoute.Offer}
             element={
-              <OffersScreen
-                isAuth={isAuth}
-                reviews={reviews}
-              />
+              <OffersScreen isAuth={isAuth}/>
             }
           />
           <Route

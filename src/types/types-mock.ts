@@ -37,12 +37,15 @@ export interface IPointsContainer {
 }
 
 export interface IReview {
-  id: number;
-  src: string;
-  name: string;
-  description: string;
-  dateTime: string;
+  id: string;
   date: string;
+  user: {
+    name: string;
+    avatarUrl: string;
+    isPro: boolean;
+  };
+  comment: string;
+  rating: number;
 }
 
 export interface IReviews {

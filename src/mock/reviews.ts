@@ -1,24 +1,39 @@
+// const date = new Date('2019-05-08T14:13:56.569z');
+// const myDate = date.toLocaleString('ru', { month: 'long', year: 'numeric' }).slice(0, -2);
+// console.log(myDate);
+
 export const REVIEWS = [{
-  id: 1,
-  src: 'img/avatar-angelina.jpg',
-  name: 'Ivan',
-  description: 'Beautiful &amp; luxurious apartment at great location.',
-  dateTime: '2019-04-24',
-  date: 'April 2019'
+  'id': 'b67ddfd5-b953-4a30-8c8d-bd083cd6b62a1',
+  'date': '2019-05-08T14:13:56.569Z',
+  'user': {
+    'name': 'User 1',
+    'avatarUrl': 'img/avatar-angelina.jpg',
+    'isPro': false
+  },
+  'comment': 'Comment 1',
+  'rating': 2
 },
 {
-  id: 2,
-  src: 'img/avatar-max.jpg',
-  name: 'Anna',
-  description: 'A quiet cozy and picturesque that hides behind a a river bythe unique lightness of Amsterdam.',
-  dateTime: '2022-05-13',
-  date: 'May 2022'
+  'id': 'b67ddfd5-b953-4a30-8c8d-bd083cd6b62a2',
+  'date': '2022-09-08T14:13:56.569Z',
+  'user': {
+    'name': 'User 2',
+    'avatarUrl': 'img/avatar-angelina.jpg',
+    'isPro': true
+  },
+  'comment': 'Comment 2',
+  'rating': 5
 },
 {
-  id: 3,
-  src: 'img/avatar-max.jpg',
-  name: 'Andrew',
-  description: 'The building is green and from 18th century.',
-  dateTime: '2024-06-27',
-  date: 'June 2024'
-}];
+  'id': 'b67ddfd5-b953-4a30-8c8d-bd083cd6b62a3',
+  'date': '2027-01-08T14:13:56.569Z',
+  'user': {
+    'name': 'User 3',
+    'avatarUrl': 'img/avatar-angelina.jpg',
+    'isPro': false
+  },
+  'comment': 'Comment 3',
+  'rating': 4
+},
+];
+

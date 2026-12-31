@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import classNames from 'classnames';
-import { useAppSelector } from '../hooks';
+import { useAppDispatch, useAppSelector } from '../hooks';
 import { OFFERS_CARDS_CLASSNAME } from '../const/const';
 import { MAX_NEAR_OFFERS, OFFERS_PAGE_MAP } from '../const/const-map';
 import Header from '../header/header';
@@ -10,15 +10,18 @@ import Cards from '../cards/cards';
 import OfferScreenReviewsList from './offer-screen-reviews-list';
 import Map from '../map/map';
 import type { TPoint } from '../types/types-mock';
-import type { IReviews } from '../types/types-mock';
+import { getPoint } from '../store/action';
 
-type TOffersProps = IReviews & {
+type TOffersProps = {
   isAuth: boolean;
 }
 
-function OffersScreen({ isAuth, reviews }: TOffersProps): JSX.Element {
+function OffersScreen({ isAuth }: TOffersProps): JSX.Element {
   const currentCity = useAppSelector((state) => state.currentCity);
   const points = useAppSelector((state) => state.points);
+
+  const dispatch = useAppDispatch();
+  dispatch(getPoint());
   const pickedPoint = useAppSelector((state) => state.point);
 
   const [selectedPoint, setSelectedPoint] = useState<TPoint | undefined>(
@@ -118,7 +121,7 @@ function OffersScreen({ isAuth, reviews }: TOffersProps): JSX.Element {
                 </div>
               </div>
               <section className="offer__reviews reviews">
-                <OfferScreenReviewsList reviews={reviews} />
+                <OfferScreenReviewsList/>
                 {isAuth && <OffersScreenForm />}
               </section>
             </div>
