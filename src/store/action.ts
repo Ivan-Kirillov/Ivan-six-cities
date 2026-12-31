@@ -4,6 +4,8 @@ import { TAuthorizationStatus } from '../types/types-state';
 
 export const getPoints = createAction('main/getPoints');
 
+export const getPoint = createAction('offer/getPoint');
+
 export const changeCity = createAction<{currentCity: TCity | undefined}>('main/changeCity');
 
 export const changePointsOrder = createAction<TPoint[]>('main/changePointsOrder');

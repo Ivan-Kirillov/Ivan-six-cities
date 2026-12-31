@@ -21,7 +21,26 @@ export const POINTS = [
     'isFavorite': true,
     'isPremium': false,
     'rating': 1,
-    'previewImage': 'img/room.jpg'
+    'previewImage': 'img/room.jpg',
+    'description': 'A quiet cozy and picturesque that hides behind a a river by the unique lightness of Amsterdam.',
+    'bedrooms': 3,
+    'goods': [
+      'Heating'
+    ],
+    'host': {
+      'name': 'Oliver Conner',
+      'avatarUrl': 'img/avatar-angelina.jpg',
+      'isPro': false
+    },
+    'images': [
+      'img/apartment-01.jpg',
+      'img/apartment-02.jpg',
+      'img/apartment-03.jpg',
+      'img/room.jpg',
+      'img/room-small.jpg',
+      'img/studio-01.jpg',
+    ],
+    'maxAdults': 4
   },
   // Amster 2
   {
@@ -45,7 +64,26 @@ export const POINTS = [
     'isFavorite': false,
     'isPremium': false,
     'rating': 2,
-    'previewImage': 'img/room.jpg'
+    'previewImage': 'img/room.jpg',
+    'description': 'A quiet cozy and picturesque that hides behind a a river by the unique lightness of Amsterdam.',
+    'bedrooms': 3,
+    'goods': [
+      'Heating'
+    ],
+    'host': {
+      'name': 'Oliver Conner',
+      'avatarUrl': 'img/avatar-angelina.jpg',
+      'isPro': false
+    },
+    'images': [
+      'img/apartment-01.jpg',
+      'img/apartment-02.jpg',
+      'img/apartment-03.jpg',
+      'img/room.jpg',
+      'img/room-small.jpg',
+      'img/studio-01.jpg',
+    ],
+    'maxAdults': 4
   },
   // Amster 3
   {
@@ -69,7 +107,26 @@ export const POINTS = [
     'isFavorite': false,
     'isPremium': false,
     'rating': 3,
-    'previewImage': 'img/room.jpg'
+    'previewImage': 'img/room.jpg',
+    'description': 'A quiet cozy and picturesque that hides behind a a river by the unique lightness of Amsterdam.',
+    'bedrooms': 3,
+    'goods': [
+      'Heating'
+    ],
+    'host': {
+      'name': 'Oliver Conner',
+      'avatarUrl': 'img/avatar-angelina.jpg',
+      'isPro': false
+    },
+    'images': [
+      'img/apartment-01.jpg',
+      'img/apartment-02.jpg',
+      'img/apartment-03.jpg',
+      'img/room.jpg',
+      'img/room-small.jpg',
+      'img/studio-01.jpg',
+    ],
+    'maxAdults': 4
   },
   // Amster 4
   {
@@ -93,7 +150,26 @@ export const POINTS = [
     'isFavorite': false,
     'isPremium': false,
     'rating': 4,
-    'previewImage': 'img/room.jpg'
+    'previewImage': 'img/room.jpg',
+    'description': 'A quiet cozy and picturesque that hides behind a a river by the unique lightness of Amsterdam.',
+    'bedrooms': 3,
+    'goods': [
+      'Heating'
+    ],
+    'host': {
+      'name': 'Oliver Conner',
+      'avatarUrl': 'img/avatar-angelina.jpg',
+      'isPro': false
+    },
+    'images': [
+      'img/apartment-01.jpg',
+      'img/apartment-02.jpg',
+      'img/apartment-03.jpg',
+      'img/room.jpg',
+      'img/room-small.jpg',
+      'img/studio-01.jpg',
+    ],
+    'maxAdults': 4
   },
   // Paris 1
   {
@@ -117,7 +193,26 @@ export const POINTS = [
     'isFavorite': false,
     'isPremium': false,
     'rating': 5,
-    'previewImage': 'img/room.jpg'
+    'previewImage': 'img/room.jpg',
+    'description': 'A quiet cozy and picturesque that hides behind a a river by the unique lightness of Amsterdam.',
+    'bedrooms': 3,
+    'goods': [
+      'Heating'
+    ],
+    'host': {
+      'name': 'Oliver Conner',
+      'avatarUrl': 'img/avatar-angelina.jpg',
+      'isPro': false
+    },
+    'images': [
+      'img/apartment-01.jpg',
+      'img/apartment-02.jpg',
+      'img/apartment-03.jpg',
+      'img/room.jpg',
+      'img/room-small.jpg',
+      'img/studio-01.jpg',
+    ],
+    'maxAdults': 4
   },
   // Paris 2
   {
@@ -141,7 +236,26 @@ export const POINTS = [
     'isFavorite': false,
     'isPremium': false,
     'rating': 2,
-    'previewImage': 'img/room.jpg'
+    'previewImage': 'img/room.jpg',
+    'description': 'A quiet cozy and picturesque that hides behind a a river by the unique lightness of Amsterdam.',
+    'bedrooms': 3,
+    'goods': [
+      'Heating'
+    ],
+    'host': {
+      'name': 'Oliver Conner',
+      'avatarUrl': 'img/avatar-angelina.jpg',
+      'isPro': false
+    },
+    'images': [
+      'img/apartment-01.jpg',
+      'img/apartment-02.jpg',
+      'img/apartment-03.jpg',
+      'img/room.jpg',
+      'img/room-small.jpg',
+      'img/studio-01.jpg',
+    ],
+    'maxAdults': 4
   },
   // Paris 3
   {
@@ -165,7 +279,26 @@ export const POINTS = [
     'isFavorite': false,
     'isPremium': false,
     'rating': 3,
-    'previewImage': 'img/room.jpg'
+    'previewImage': 'img/room.jpg',
+    'description': 'A quiet cozy and picturesque that hides behind a a river by the unique lightness of Amsterdam.',
+    'bedrooms': 3,
+    'goods': [
+      'Heating'
+    ],
+    'host': {
+      'name': 'Oliver Conner',
+      'avatarUrl': 'img/avatar-angelina.jpg',
+      'isPro': false
+    },
+    'images': [
+      'img/apartment-01.jpg',
+      'img/apartment-02.jpg',
+      'img/apartment-03.jpg',
+      'img/room.jpg',
+      'img/room-small.jpg',
+      'img/studio-01.jpg',
+    ],
+    'maxAdults': 4
   },
   // Paris 4
   {
@@ -189,7 +322,26 @@ export const POINTS = [
     'isFavorite': false,
     'isPremium': false,
     'rating': 4,
-    'previewImage': 'img/room.jpg'
+    'previewImage': 'img/room.jpg',
+    'description': 'A quiet cozy and picturesque that hides behind a a river by the unique lightness of Amsterdam.',
+    'bedrooms': 3,
+    'goods': [
+      'Heating'
+    ],
+    'host': {
+      'name': 'Oliver Conner',
+      'avatarUrl': 'img/avatar-angelina.jpg',
+      'isPro': false
+    },
+    'images': [
+      'img/apartment-01.jpg',
+      'img/apartment-02.jpg',
+      'img/apartment-03.jpg',
+      'img/room.jpg',
+      'img/room-small.jpg',
+      'img/studio-01.jpg',
+    ],
+    'maxAdults': 4
   },
   // Cologne 1
   {
@@ -213,7 +365,26 @@ export const POINTS = [
     'isFavorite': false,
     'isPremium': false,
     'rating': 6,
-    'previewImage': 'img/room.jpg'
+    'previewImage': 'img/room.jpg',
+    'description': 'A quiet cozy and picturesque that hides behind a a river by the unique lightness of Amsterdam.',
+    'bedrooms': 3,
+    'goods': [
+      'Heating'
+    ],
+    'host': {
+      'name': 'Oliver Conner',
+      'avatarUrl': 'img/avatar-angelina.jpg',
+      'isPro': false
+    },
+    'images': [
+      'img/apartment-01.jpg',
+      'img/apartment-02.jpg',
+      'img/apartment-03.jpg',
+      'img/room.jpg',
+      'img/room-small.jpg',
+      'img/studio-01.jpg',
+    ],
+    'maxAdults': 4
   },
   // Cologne 2
   {
@@ -237,7 +408,26 @@ export const POINTS = [
     'isFavorite': false,
     'isPremium': false,
     'rating': 2,
-    'previewImage': 'img/room.jpg'
+    'previewImage': 'img/room.jpg',
+    'description': 'A quiet cozy and picturesque that hides behind a a river by the unique lightness of Amsterdam.',
+    'bedrooms': 3,
+    'goods': [
+      'Heating'
+    ],
+    'host': {
+      'name': 'Oliver Conner',
+      'avatarUrl': 'img/avatar-angelina.jpg',
+      'isPro': false
+    },
+    'images': [
+      'img/apartment-01.jpg',
+      'img/apartment-02.jpg',
+      'img/apartment-03.jpg',
+      'img/room.jpg',
+      'img/room-small.jpg',
+      'img/studio-01.jpg',
+    ],
+    'maxAdults': 4
   },
   // Cologne 3
   {
@@ -261,7 +451,26 @@ export const POINTS = [
     'isFavorite': false,
     'isPremium': false,
     'rating': 3,
-    'previewImage': 'img/room.jpg'
+    'previewImage': 'img/room.jpg',
+    'description': 'A quiet cozy and picturesque that hides behind a a river by the unique lightness of Amsterdam.',
+    'bedrooms': 3,
+    'goods': [
+      'Heating'
+    ],
+    'host': {
+      'name': 'Oliver Conner',
+      'avatarUrl': 'img/avatar-angelina.jpg',
+      'isPro': false
+    },
+    'images': [
+      'img/apartment-01.jpg',
+      'img/apartment-02.jpg',
+      'img/apartment-03.jpg',
+      'img/room.jpg',
+      'img/room-small.jpg',
+      'img/studio-01.jpg',
+    ],
+    'maxAdults': 4
   },
   // Cologne 4
   {
@@ -285,7 +494,26 @@ export const POINTS = [
     'isFavorite': false,
     'isPremium': false,
     'rating': 4,
-    'previewImage': 'img/room.jpg'
+    'previewImage': 'img/room.jpg',
+    'description': 'A quiet cozy and picturesque that hides behind a a river by the unique lightness of Amsterdam.',
+    'bedrooms': 3,
+    'goods': [
+      'Heating'
+    ],
+    'host': {
+      'name': 'Oliver Conner',
+      'avatarUrl': 'img/avatar-angelina.jpg',
+      'isPro': false
+    },
+    'images': [
+      'img/apartment-01.jpg',
+      'img/apartment-02.jpg',
+      'img/apartment-03.jpg',
+      'img/room.jpg',
+      'img/room-small.jpg',
+      'img/studio-01.jpg',
+    ],
+    'maxAdults': 4
   },
   // Brussels 1
   {
@@ -309,7 +537,26 @@ export const POINTS = [
     'isFavorite': false,
     'isPremium': false,
     'rating': 9,
-    'previewImage': 'img/room.jpg'
+    'previewImage': 'img/room.jpg',
+    'description': 'A quiet cozy and picturesque that hides behind a a river by the unique lightness of Amsterdam.',
+    'bedrooms': 3,
+    'goods': [
+      'Heating'
+    ],
+    'host': {
+      'name': 'Oliver Conner',
+      'avatarUrl': 'img/avatar-angelina.jpg',
+      'isPro': false
+    },
+    'images': [
+      'img/apartment-01.jpg',
+      'img/apartment-02.jpg',
+      'img/apartment-03.jpg',
+      'img/room.jpg',
+      'img/room-small.jpg',
+      'img/studio-01.jpg',
+    ],
+    'maxAdults': 4
   },
   // Brussels 2
   {
@@ -333,7 +580,26 @@ export const POINTS = [
     'isFavorite': false,
     'isPremium': false,
     'rating': 2,
-    'previewImage': 'img/room.jpg'
+    'previewImage': 'img/room.jpg',
+    'description': 'A quiet cozy and picturesque that hides behind a a river by the unique lightness of Amsterdam.',
+    'bedrooms': 3,
+    'goods': [
+      'Heating'
+    ],
+    'host': {
+      'name': 'Oliver Conner',
+      'avatarUrl': 'img/avatar-angelina.jpg',
+      'isPro': false
+    },
+    'images': [
+      'img/apartment-01.jpg',
+      'img/apartment-02.jpg',
+      'img/apartment-03.jpg',
+      'img/room.jpg',
+      'img/room-small.jpg',
+      'img/studio-01.jpg',
+    ],
+    'maxAdults': 4
   },
   // Brussels 3
   {
@@ -357,7 +623,26 @@ export const POINTS = [
     'isFavorite': false,
     'isPremium': false,
     'rating': 7,
-    'previewImage': 'img/room.jpg'
+    'previewImage': 'img/room.jpg',
+    'description': 'A quiet cozy and picturesque that hides behind a a river by the unique lightness of Amsterdam.',
+    'bedrooms': 3,
+    'goods': [
+      'Heating'
+    ],
+    'host': {
+      'name': 'Oliver Conner',
+      'avatarUrl': 'img/avatar-angelina.jpg',
+      'isPro': false
+    },
+    'images': [
+      'img/apartment-01.jpg',
+      'img/apartment-02.jpg',
+      'img/apartment-03.jpg',
+      'img/room.jpg',
+      'img/room-small.jpg',
+      'img/studio-01.jpg',
+    ],
+    'maxAdults': 4
   },
   // Brussels 4
   {
@@ -381,7 +666,26 @@ export const POINTS = [
     'isFavorite': false,
     'isPremium': false,
     'rating': 4,
-    'previewImage': 'img/room.jpg'
+    'previewImage': 'img/room.jpg',
+    'description': 'A quiet cozy and picturesque that hides behind a a river by the unique lightness of Amsterdam.',
+    'bedrooms': 3,
+    'goods': [
+      'Heating'
+    ],
+    'host': {
+      'name': 'Oliver Conner',
+      'avatarUrl': 'img/avatar-angelina.jpg',
+      'isPro': false
+    },
+    'images': [
+      'img/apartment-01.jpg',
+      'img/apartment-02.jpg',
+      'img/apartment-03.jpg',
+      'img/room.jpg',
+      'img/room-small.jpg',
+      'img/studio-01.jpg',
+    ],
+    'maxAdults': 4
   },
   // Hamburg 1
   {
@@ -405,7 +709,26 @@ export const POINTS = [
     'isFavorite': false,
     'isPremium': false,
     'rating': 1,
-    'previewImage': 'img/room.jpg'
+    'previewImage': 'img/room.jpg',
+    'description': 'A quiet cozy and picturesque that hides behind a a river by the unique lightness of Amsterdam.',
+    'bedrooms': 3,
+    'goods': [
+      'Heating'
+    ],
+    'host': {
+      'name': 'Oliver Conner',
+      'avatarUrl': 'img/avatar-angelina.jpg',
+      'isPro': false
+    },
+    'images': [
+      'img/apartment-01.jpg',
+      'img/apartment-02.jpg',
+      'img/apartment-03.jpg',
+      'img/room.jpg',
+      'img/room-small.jpg',
+      'img/studio-01.jpg',
+    ],
+    'maxAdults': 4
   },
   // Hamburg 2
   {
@@ -429,7 +752,26 @@ export const POINTS = [
     'isFavorite': false,
     'isPremium': false,
     'rating': 2,
-    'previewImage': 'img/room.jpg'
+    'previewImage': 'img/room.jpg',
+    'description': 'A quiet cozy and picturesque that hides behind a a river by the unique lightness of Amsterdam.',
+    'bedrooms': 3,
+    'goods': [
+      'Heating'
+    ],
+    'host': {
+      'name': 'Oliver Conner',
+      'avatarUrl': 'img/avatar-angelina.jpg',
+      'isPro': false
+    },
+    'images': [
+      'img/apartment-01.jpg',
+      'img/apartment-02.jpg',
+      'img/apartment-03.jpg',
+      'img/room.jpg',
+      'img/room-small.jpg',
+      'img/studio-01.jpg',
+    ],
+    'maxAdults': 4
   },
   // Hamburg 3
   {
@@ -453,7 +795,26 @@ export const POINTS = [
     'isFavorite': false,
     'isPremium': false,
     'rating': 9,
-    'previewImage': 'img/room.jpg'
+    'previewImage': 'img/room.jpg',
+    'description': 'A quiet cozy and picturesque that hides behind a a river by the unique lightness of Amsterdam.',
+    'bedrooms': 3,
+    'goods': [
+      'Heating'
+    ],
+    'host': {
+      'name': 'Oliver Conner',
+      'avatarUrl': 'img/avatar-angelina.jpg',
+      'isPro': false
+    },
+    'images': [
+      'img/apartment-01.jpg',
+      'img/apartment-02.jpg',
+      'img/apartment-03.jpg',
+      'img/room.jpg',
+      'img/room-small.jpg',
+      'img/studio-01.jpg',
+    ],
+    'maxAdults': 4
   },
   // Hamburg 4
   {
@@ -477,7 +838,26 @@ export const POINTS = [
     'isFavorite': false,
     'isPremium': false,
     'rating': 4,
-    'previewImage': 'img/room.jpg'
+    'previewImage': 'img/room.jpg',
+    'description': 'A quiet cozy and picturesque that hides behind a a river by the unique lightness of Amsterdam.',
+    'bedrooms': 3,
+    'goods': [
+      'Heating'
+    ],
+    'host': {
+      'name': 'Oliver Conner',
+      'avatarUrl': 'img/avatar-angelina.jpg',
+      'isPro': false
+    },
+    'images': [
+      'img/apartment-01.jpg',
+      'img/apartment-02.jpg',
+      'img/apartment-03.jpg',
+      'img/room.jpg',
+      'img/room-small.jpg',
+      'img/studio-01.jpg',
+    ],
+    'maxAdults': 4
   },
   // Dusseldorf 1
   {
@@ -501,7 +881,26 @@ export const POINTS = [
     'isFavorite': false,
     'isPremium': false,
     'rating': 1,
-    'previewImage': 'img/room.jpg'
+    'previewImage': 'img/room.jpg',
+    'description': 'A quiet cozy and picturesque that hides behind a a river by the unique lightness of Amsterdam.',
+    'bedrooms': 3,
+    'goods': [
+      'Heating'
+    ],
+    'host': {
+      'name': 'Oliver Conner',
+      'avatarUrl': 'img/avatar-angelina.jpg',
+      'isPro': false
+    },
+    'images': [
+      'img/apartment-01.jpg',
+      'img/apartment-02.jpg',
+      'img/apartment-03.jpg',
+      'img/room.jpg',
+      'img/room-small.jpg',
+      'img/studio-01.jpg',
+    ],
+    'maxAdults': 4
   },
   // Dusseldorf 2
   {
@@ -525,7 +924,26 @@ export const POINTS = [
     'isFavorite': false,
     'isPremium': false,
     'rating': 2,
-    'previewImage': 'img/room.jpg'
+    'previewImage': 'img/room.jpg',
+    'description': 'A quiet cozy and picturesque that hides behind a a river by the unique lightness of Amsterdam.',
+    'bedrooms': 3,
+    'goods': [
+      'Heating'
+    ],
+    'host': {
+      'name': 'Oliver Conner',
+      'avatarUrl': 'img/avatar-angelina.jpg',
+      'isPro': false
+    },
+    'images': [
+      'img/apartment-01.jpg',
+      'img/apartment-02.jpg',
+      'img/apartment-03.jpg',
+      'img/room.jpg',
+      'img/room-small.jpg',
+      'img/studio-01.jpg',
+    ],
+    'maxAdults': 4
   },
   // Dusseldorf 3
   {
@@ -549,7 +967,26 @@ export const POINTS = [
     'isFavorite': false,
     'isPremium': false,
     'rating': 7,
-    'previewImage': 'img/room.jpg'
+    'previewImage': 'img/room.jpg',
+    'description': 'A quiet cozy and picturesque that hides behind a a river by the unique lightness of Amsterdam.',
+    'bedrooms': 3,
+    'goods': [
+      'Heating'
+    ],
+    'host': {
+      'name': 'Oliver Conner',
+      'avatarUrl': 'img/avatar-angelina.jpg',
+      'isPro': false
+    },
+    'images': [
+      'img/apartment-01.jpg',
+      'img/apartment-02.jpg',
+      'img/apartment-03.jpg',
+      'img/room.jpg',
+      'img/room-small.jpg',
+      'img/studio-01.jpg',
+    ],
+    'maxAdults': 4
   },
   // Dusseldorf 4
   {
@@ -573,6 +1010,25 @@ export const POINTS = [
     'isFavorite': true,
     'isPremium': false,
     'rating': 4,
-    'previewImage': 'img/room.jpg'
+    'previewImage': 'img/room.jpg',
+    'description': 'A quiet cozy and picturesque that hides behind a a river by the unique lightness of Amsterdam.',
+    'bedrooms': 3,
+    'goods': [
+      'Heating'
+    ],
+    'host': {
+      'name': 'Oliver Conner',
+      'avatarUrl': 'img/avatar-angelina.jpg',
+      'isPro': false
+    },
+    'images': [
+      'img/apartment-01.jpg',
+      'img/apartment-02.jpg',
+      'img/apartment-03.jpg',
+      'img/room.jpg',
+      'img/room-small.jpg',
+      'img/studio-01.jpg',
+    ],
+    'maxAdults': 4
   },
 ];
