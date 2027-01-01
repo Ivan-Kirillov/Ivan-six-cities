@@ -1,6 +1,6 @@
 import { Helmet } from 'react-helmet-async';
 import classNames from 'classnames';
-import { useAppDispatch, useAppSelector } from '../hooks';
+import { useAppSelector } from '../hooks';
 import { OFFERS_CARDS_CLASSNAME } from '../const/const';
 import { MAX_NEAR_OFFERS, OFFERS_PAGE_MAP } from '../const/const-map';
 import Header from '../header/header';
@@ -8,7 +8,6 @@ import OffersScreenForm from './offers-screen-form';
 import Cards from '../cards/cards';
 import OfferScreenReviewsList from './offer-screen-reviews-list';
 import Map from '../map/map';
-import { getPickedOffer } from '../store/action';
 
 type TOffersProps = {
   isAuth: boolean;
@@ -17,10 +16,10 @@ type TOffersProps = {
 function OffersScreen({ isAuth }: TOffersProps): JSX.Element {
   const currentCity = useAppSelector((state) => state.currentCity);
   const offers = useAppSelector((state) => state.offers);
-
-  const dispatch = useAppDispatch();
-  dispatch(getPickedOffer());
   const pickedOffer = useAppSelector((state) => state.pickedOffer);
+  const currentOffers = offers.filter((offer)=>
+    offer.city.name === pickedOffer?.city.name &&
+    offer.id !== pickedOffer.id);
   return (
     <div className="page">
       <Helmet>
@@ -127,7 +126,7 @@ function OffersScreen({ isAuth }: TOffersProps): JSX.Element {
             </h2>
             <div className="near-places__list places__list">
               <Cards
-                offers={offers}
+                offers={currentOffers}
                 currentCity={currentCity}
                 className={OFFERS_CARDS_CLASSNAME}
                 maxOffers={MAX_NEAR_OFFERS}

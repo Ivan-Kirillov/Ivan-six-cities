@@ -8,6 +8,7 @@ import { TAuthorizationStatus } from '../types/types-state';
 import type { TOffer, TCity, IReview } from '../types/types-mock';
 
 const getCurrentCity = (offers: TOffer[]) => offers.find((offer) => offer.city.name === DEFAULT_CITY_NAME)?.city;
+const currentOffer: TOffer | undefined = OFFERS.find((offer) => offer.city.name === DEFAULT_CITY_NAME);
 type TinitialState = {
   offers: TOffer[];
   pickedOffer: TOffer | undefined;
@@ -19,7 +20,7 @@ type TinitialState = {
 
 const initialState: TinitialState = {
   offers: [],
-  pickedOffer: OFFERS[0],
+  pickedOffer: currentOffer,
   hoverOffer: undefined,
   currentCity: getCurrentCity(OFFERS),
   authorizationStatus: AuthorizationStatus.Unknown,
@@ -32,7 +33,7 @@ const reducer = createReducer(initialState, (builder) => {
       state.offers = OFFERS;
     })
     .addCase(getPickedOffer, (state, action) => {
-      state.pickedOffer = action.payload || OFFERS[15];
+      state.pickedOffer = action.payload || currentOffer;
     })
     .addCase(getHoverOffer, (state, action) => {
       state.hoverOffer = action.payload;

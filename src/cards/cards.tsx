@@ -13,7 +13,6 @@ type TCardsProps = {
 
 function Cards({ offers, className, maxOffers, currentCity }: TCardsProps & IOffersContainer): JSX.Element {
   const dispatch = useAppDispatch();
-
   const onListItemHover = (offerId: string) => {
     const currentOffer = offers.find((offer) => offer.id === offerId);
     dispatch(getHoverOffer(currentOffer));
