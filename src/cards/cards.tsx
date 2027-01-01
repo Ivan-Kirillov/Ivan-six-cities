@@ -1,9 +1,10 @@
 import { MouseEvent } from 'react';
 import { Link } from 'react-router-dom';
-import { AppRoute } from '../const/const';
-import type { TCity, IOffersContainer } from '../types/types-mock';
+import classNames from 'classnames';
+import { AppRoute, CARD_BUTTON_ACTIVE } from '../const/const';
+import type { TCity, IOffersContainer, TOffer } from '../types/types-mock';
 import { useAppDispatch } from '../hooks';
-import { getHoverOffer, getPickedOffer } from '../store/action';
+import { getHoverOffer, getPickedOffer, updateOffers } from '../store/action';
 
 type TCardsProps = {
   className: string;
@@ -13,6 +14,7 @@ type TCardsProps = {
 
 function Cards({ offers, className, maxOffers, currentCity }: TCardsProps & IOffersContainer): JSX.Element {
   const dispatch = useAppDispatch();
+
   const onListItemHover = (offerId: string) => {
     const currentOffer = offers.find((offer) => offer.id === offerId);
     dispatch(getHoverOffer(currentOffer));
@@ -31,6 +33,23 @@ function Cards({ offers, className, maxOffers, currentCity }: TCardsProps & IOff
   const handleListItemCLick = (event: MouseEvent<HTMLLIElement>) => {
     event.preventDefault();
     onListItemClick(event.currentTarget.id);
+  };
+
+  const onButtonClick = (offerId: string) => {
+    const currentOffer = {...offers.find((offer) => offer.id === offerId)} as TOffer;
+    const currentOfferIndex = offers.findIndex((offer) => offer.id === offerId);
+
+    if (currentOffer) {
+      currentOffer.isFavorite = !currentOffer.isFavorite;
+      const newOffers = [...offers];
+      newOffers[currentOfferIndex] = {...currentOffer};
+      dispatch(updateOffers(newOffers));
+    }
+  };
+
+  const handleButtonCLick = (event: MouseEvent<HTMLButtonElement>) => {
+    event.preventDefault();
+    onButtonClick(event.currentTarget.id);
   };
 
   const currentOffers = offers.filter((offer) => offer.city.name === currentCity?.name).map((offer) => offer);
@@ -68,8 +87,10 @@ function Cards({ offers, className, maxOffers, currentCity }: TCardsProps & IOff
                 <span className="place-card__price-text">/&nbsp;night</span>
               </div>
               <button
-                className="place-card__bookmark-button button"
+                id={offer.id}
+                className={classNames('place-card__bookmark-button', 'button', (offer.isFavorite && CARD_BUTTON_ACTIVE))}
                 type="button"
+                onClick={handleButtonCLick}
               >
                 <svg
                   className="place-card__bookmark-icon"

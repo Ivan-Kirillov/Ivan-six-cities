@@ -4,6 +4,8 @@ import { TAuthorizationStatus } from '../types/types-state';
 
 export const getOffers = createAction('main/getOffers');
 
+export const updateOffers = createAction<TOffer[]>('cards/updateOffers');
+
 export const getPickedOffer = createAction<TOffer | undefined>('offer/getOffer');
 
 export const getHoverOffer = createAction<TOffer | undefined>('map/getHoverOffer');

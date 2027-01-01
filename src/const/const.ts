@@ -29,3 +29,5 @@ export const rating = [{
 
 export const OFFERS_CARDS_CLASSNAME = 'near-places';
 
+export const CARD_BUTTON_ACTIVE = 'place-card__bookmark-button--active';
+

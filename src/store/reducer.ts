@@ -1,5 +1,5 @@
 import { createReducer } from '@reduxjs/toolkit';
-import { changeCity, getOffers, getPickedOffer, getHoverOffer, getReviews, changeOffersOrder, requireAuthorization } from './action';
+import { changeCity, getOffers, updateOffers, getPickedOffer, getHoverOffer, getReviews, changeOffersOrder, requireAuthorization } from './action';
 import { DEFAULT_CITY_NAME } from '../mock/cities';
 import { OFFERS } from '../mock/offers';
 import { REVIEWS } from '../mock/reviews';
@@ -31,6 +31,9 @@ const reducer = createReducer(initialState, (builder) => {
   builder
     .addCase(getOffers, (state) => {
       state.offers = OFFERS;
+    })
+    .addCase(updateOffers, (state, action) => {
+      state.offers = action.payload;
     })
     .addCase(getPickedOffer, (state, action) => {
       state.pickedOffer = action.payload || currentOffer;
