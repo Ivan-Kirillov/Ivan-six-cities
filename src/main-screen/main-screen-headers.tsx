@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { changeCity } from '../store/action';
+import { changeCity, getSelectedPoint } from '../store/action';
 import { useAppSelector, useAppDispatch } from '../hooks';
 import { CITIES } from '../mock/cities';
 import { DEFAULT_CITY_NAME } from '../mock/cities';
@@ -24,6 +24,7 @@ function MainScreenHeaders(): JSX.Element {
                 onClick={() => {
                   const currentCity = getCurrentCity(points);
                   dispatch(changeCity({ currentCity }));
+                  dispatch(getSelectedPoint(undefined));
                   setCurrentCityName(city);
                 }}
               >

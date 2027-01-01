@@ -10,7 +10,7 @@ type TCardsProps = {
   maxOffers?: number;
 };
 
-function Cards({ points, onListItemHover, className, maxOffers, currentCity }: IPointsContainer & TCardsProps): JSX.Element {
+function Cards({ points, className, maxOffers, currentCity, isOfferScreen = false }: TCardsProps & IPointsContainer): JSX.Element {
   const handleListItemHover = (event: MouseEvent<HTMLLIElement>) => {
     event.preventDefault();
     onListItemHover(event.currentTarget.id);

@@ -23,16 +23,6 @@ function OffersScreen({ isAuth }: TOffersProps): JSX.Element {
   const dispatch = useAppDispatch();
   dispatch(getPoint());
   const pickedPoint = useAppSelector((state) => state.point);
-
-  const [selectedPoint, setSelectedPoint] = useState<TPoint | undefined>(
-    undefined
-  );
-
-  const handleListItemHover = (pointId: string) => {
-    const currentPoint = points.find((point) => point.id === pointId);
-    setSelectedPoint(currentPoint);
-  };
-
   return (
     <div className="page">
       <Helmet>
@@ -129,7 +119,6 @@ function OffersScreen({ isAuth }: TOffersProps): JSX.Element {
           <Map
             currentCity={currentCity}
             points={points}
-            selectedPoint={selectedPoint}
             className={OFFERS_PAGE_MAP}
           />
         </section>
@@ -140,9 +129,8 @@ function OffersScreen({ isAuth }: TOffersProps): JSX.Element {
             </h2>
             <div className="near-places__list places__list">
               <Cards
-                currentCity={currentCity}
                 points={points}
-                onListItemHover={handleListItemHover}
+                currentCity={currentCity}
                 className={OFFERS_CARDS_CLASSNAME}
                 maxOffers={MAX_NEAR_OFFERS}
               />

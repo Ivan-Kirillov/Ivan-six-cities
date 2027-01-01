@@ -1,25 +1,14 @@
-import { useState } from 'react';
 import { useAppSelector } from '../hooks';
 import { MAIN_CARDS_CLASSNAME } from '../const/const-main';
 import { MAIN_PAGE_MAP } from '../const/const-map';
 import Cards from '../cards/cards';
 import Map from '../map/map';
 import MainScreenSortingOptions from './main-screen-sorting-options';
-import type { TPoint } from '../types/types-mock';
 
 
 function MainScreenCities(): JSX.Element {
   const currentCity = useAppSelector((state) => state.currentCity);
   const points = useAppSelector((state) => state.points);
-  const [selectedPoint, setSelectedPoint] = useState<TPoint | undefined>(
-    undefined
-  );
-
-  const handleListItemHover = (pointId: string) => {
-    const currentPoint = points.find((point) => point.id === pointId);
-    setSelectedPoint(currentPoint);
-  };
-
   const currentPoints = points.filter((point) => point.city.name === currentCity?.name);
   const offersCount = currentPoints.length;
 
@@ -32,9 +21,8 @@ function MainScreenCities(): JSX.Element {
         <div className="cities__places-list places__list tabs__content">
           <div className="cities__places-list places__list tabs__content">
             <Cards
-              currentCity={currentCity}
               points={points}
-              onListItemHover={handleListItemHover}
+              currentCity={currentCity}
               className={MAIN_CARDS_CLASSNAME}
             />
           </div>
@@ -44,7 +32,6 @@ function MainScreenCities(): JSX.Element {
         <Map
           currentCity={currentCity}
           points={points}
-          selectedPoint={selectedPoint}
           className={MAIN_PAGE_MAP}
         />
       </div>
