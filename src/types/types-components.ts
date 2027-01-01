@@ -7,3 +7,8 @@ export interface IIsAuth {
 }
 
 export interface AppPropsInterface extends IOffersCount, IIsAuth { }
+
+export type TOptionsProps = {
+  currentOptionName: string;
+  setCurrentOptionName: (currentOptionName: string) => void;
+}

@@ -4,10 +4,11 @@ import { changeCity, getHoverOffer } from '../store/action';
 import { useAppSelector, useAppDispatch } from '../hooks';
 import { CITIES } from '../mock/cities';
 import { DEFAULT_CITY_NAME } from '../mock/cities';
-import { CITY_CLASS_ACTIVE } from '../const/const-main';
+import { CITY_CLASS_ACTIVE, DEFAULT_OPTION_NAME } from '../const/const-main';
 import type { TOffer } from '../types/types-mock';
+import type { TOptionsProps } from '../types/types-components';
 
-function MainScreenHeaders(): JSX.Element {
+function MainScreenHeaders({setCurrentOptionName}: Pick<TOptionsProps, 'setCurrentOptionName'>): JSX.Element {
   const dispatch = useAppDispatch();
   const offers = useAppSelector((state) => state.offers);
   const [currentCityName, setCurrentCityName] = useState<string>(DEFAULT_CITY_NAME);
@@ -26,6 +27,7 @@ function MainScreenHeaders(): JSX.Element {
                   dispatch(changeCity({ currentCity }));
                   dispatch(getHoverOffer(undefined));
                   setCurrentCityName(city);
+                  setCurrentOptionName(DEFAULT_OPTION_NAME);
                 }}
               >
                 <span>{city}</span>

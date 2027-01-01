@@ -1,13 +1,12 @@
-import { useState } from 'react';
+import classNames from 'classnames';
 import { changeOffersOrder } from '../store/action';
 import { useAppDispatch, useAppSelector } from '../hooks';
-import { OPTION_CLASS_ACTIVE, options, DEFAULT_OPTION_NAME } from '../const/const-main';
-import classNames from 'classnames';
+import { OPTION_CLASS_ACTIVE, options } from '../const/const-main';
+import type { TOptionsProps } from '../types/types-components';
 
-function MainScreenSortingOptions(): JSX.Element {
+function MainScreenSortingOptions({currentOptionName, setCurrentOptionName}: TOptionsProps): JSX.Element {
   const offers = useAppSelector((state) => state.offers);
   const dispatch = useAppDispatch();
-  const [currentOptionName, setCurrentOptionName] = useState<string>(DEFAULT_OPTION_NAME);
   return (
     <form className="places__sorting" action="#" method="get">
       <span className="places__sorting-caption">Sort by</span>

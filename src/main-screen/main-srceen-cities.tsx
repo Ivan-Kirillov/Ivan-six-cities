@@ -4,9 +4,9 @@ import { MAIN_PAGE_MAP } from '../const/const-map';
 import Cards from '../cards/cards';
 import Map from '../map/map';
 import MainScreenSortingOptions from './main-screen-sorting-options';
+import type { TOptionsProps } from '../types/types-components';
 
-
-function MainScreenCities(): JSX.Element {
+function MainScreenCities({currentOptionName, setCurrentOptionName}: TOptionsProps): JSX.Element {
   const currentCity = useAppSelector((state) => state.currentCity);
   const offers = useAppSelector((state) => state.offers);
   const currentOffers = offers.filter((offer) => offer.city.name === currentCity?.name);
@@ -17,7 +17,7 @@ function MainScreenCities(): JSX.Element {
       <section className="cities__places places">
         <h2 className="visually-hidden">Places</h2>
         <b className="places__found">{offersCount} places to stay in {currentCity?.name}</b>
-        <MainScreenSortingOptions />
+        <MainScreenSortingOptions currentOptionName={currentOptionName} setCurrentOptionName={setCurrentOptionName}/>
         <div className="cities__places-list places__list tabs__content">
           <div className="cities__places-list places__list tabs__content">
             <Cards
