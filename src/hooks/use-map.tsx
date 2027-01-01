@@ -12,7 +12,7 @@ function useMap(
 
   useEffect(() => {
     if (mapRef.current !== null && !isRenderedRef.current && city) {
-      const instance = new Map(mapRef.current, {
+      const instanceMap = new Map(mapRef.current, {
         center: {
           lat: city.location.latitude,
           lng: city.location.longitude
@@ -28,9 +28,9 @@ function useMap(
         }
       );
 
-      instance.addLayer(layer);
+      instanceMap.addLayer(layer);
 
-      setMap(instance);
+      setMap(instanceMap);
       isRenderedRef.current = true;
     }
   }, [mapRef, city]);

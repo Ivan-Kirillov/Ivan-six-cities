@@ -5,9 +5,9 @@ import useMap from '../hooks/use-map';
 import { URL_MARKER_DEFAULT, URL_MARKER_CURRENT } from '../const/const-map';
 import type { TPoint, IPointsContainer, TCity } from '../types/types-mock';
 import 'leaflet/dist/leaflet.css';
+import { useAppSelector } from '../hooks';
 
 type MapProps = {
-  selectedPoint?: TPoint | undefined;
   className: string;
   currentCity: TCity | undefined;
 } & IPointsContainer;
@@ -24,23 +24,23 @@ const currentCustomIcon = new Icon({
   iconAnchor: [20, 40]
 });
 
-function Map({ currentCity, points, selectedPoint, className }: MapProps): JSX.Element {
+function Map({ currentCity, points, className }: MapProps): JSX.Element {
+  const selectedPoint = useAppSelector((state)=> state.selectedPoint);
   const mapContainerRef = useRef<HTMLDivElement>(null);
   const map = useMap(mapContainerRef, currentCity);
   const markerLayer = useRef<LayerGroup>(leaflet.layerGroup());
-
   useEffect(() => {
-    if (map && currentCity) {
+    if (map && currentCity !== undefined) {
       map.setView([currentCity.location.latitude, currentCity.location.longitude], currentCity.location.zoom);
       markerLayer.current.addTo(map);
       markerLayer.current.clearLayers();
     }
-  }, [currentCity, selectedPoint, map]);
+  }, [currentCity, selectedPoint, map, markerLayer, points]);
 
   useEffect(() => {
-    if (map && currentCity) {
+    if (map) {
       const currentPoints: (TPoint | undefined)[] = points.filter((point) =>
-        point.city.name === currentCity.name
+        point.city.name === currentCity?.name
       );
       currentPoints.forEach((point) => {
         leaflet.marker({
@@ -53,7 +53,7 @@ function Map({ currentCity, points, selectedPoint, className }: MapProps): JSX.E
         }).addTo(markerLayer.current);
       });
     }
-  }, [map, points, selectedPoint, currentCity]);
+  }, [map, points, selectedPoint, currentCity, markerLayer]);
 
   return <section className={className} ref={mapContainerRef}></section>;
 }
