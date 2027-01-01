@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { AppRoute } from '../const/const';
 import type { TCity, IOffersContainer } from '../types/types-mock';
 import { useAppDispatch } from '../hooks';
-import { getHoverOffer } from '../store/action';
+import { getHoverOffer, getPickedOffer } from '../store/action';
 
 type TCardsProps = {
   className: string;
@@ -13,6 +13,7 @@ type TCardsProps = {
 
 function Cards({ offers, className, maxOffers, currentCity }: TCardsProps & IOffersContainer): JSX.Element {
   const dispatch = useAppDispatch();
+
   const onListItemHover = (offerId: string) => {
     const currentOffer = offers.find((offer) => offer.id === offerId);
     dispatch(getHoverOffer(currentOffer));
@@ -21,6 +22,16 @@ function Cards({ offers, className, maxOffers, currentCity }: TCardsProps & IOff
   const handleListItemHover = (event: MouseEvent<HTMLLIElement>) => {
     event.preventDefault();
     onListItemHover(event.currentTarget.id);
+  };
+
+  const onListItemClick = (offerId: string) => {
+    const currentOffer = offers.find((offer) => offer.id === offerId);
+    dispatch(getPickedOffer(currentOffer));
+  };
+
+  const handleListItemCLick = (event: MouseEvent<HTMLLIElement>) => {
+    event.preventDefault();
+    onListItemClick(event.currentTarget.id);
   };
 
   const currentOffers = offers.filter((offer) => offer.city.name === currentCity?.name).map((offer) => offer);
@@ -34,6 +45,7 @@ function Cards({ offers, className, maxOffers, currentCity }: TCardsProps & IOff
           key={offer.id}
           className={`${className}__card place-card`}
           onMouseEnter={handleListItemHover}
+          onClick={handleListItemCLick}
           id={offer.id}
         >
           <div className="place-card__mark">
@@ -46,7 +58,7 @@ function Cards({ offers, className, maxOffers, currentCity }: TCardsProps & IOff
                 src={offer.previewImage}
                 width={260}
                 height={200}
-                alt="Place image"
+                alt={offer.title}
               />
             </Link>
           </div>
