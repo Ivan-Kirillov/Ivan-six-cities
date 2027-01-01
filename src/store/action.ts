@@ -1,17 +1,17 @@
-import {createAction} from '@reduxjs/toolkit';
-import type { TCity, TPoint } from '../types/types-mock';
+import { createAction } from '@reduxjs/toolkit';
+import type { TCity, TOffer } from '../types/types-mock';
 import { TAuthorizationStatus } from '../types/types-state';
 
-export const getPoints = createAction('main/getPoints');
+export const getOffers = createAction('main/getOffers');
 
-export const getPoint = createAction<TPoint | undefined>('offer/getPoint');
+export const getPickedOffer = createAction<TOffer | undefined>('offer/getOffer');
 
-export const getSelectedPoint = createAction<TPoint | undefined>('map/getSelectedPoint');
+export const getHoverOffer = createAction<TOffer | undefined>('map/getHoverOffer');
 
 export const getReviews = createAction('offer/getReviews');
 
-export const changeCity = createAction<{currentCity: TCity | undefined}>('main/changeCity');
+export const changeCity = createAction<{ currentCity: TCity | undefined }>('main/changeCity');
 
-export const changePointsOrder = createAction<TPoint[]>('main/changePointsOrder');
+export const changeOffersOrder = createAction<TOffer[]>('main/changeOffersOrder');
 
 export const requireAuthorization = createAction<TAuthorizationStatus[keyof TAuthorizationStatus]>('offer/requireAuthorization');

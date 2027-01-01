@@ -1,6 +1,6 @@
 import { Route, BrowserRouter, Routes } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
-import { getPoints, requireAuthorization } from '../store/action';
+import { getOffers, requireAuthorization } from '../store/action';
 import { useAppDispatch, useAppSelector } from '../hooks';
 import { AppRoute } from '../const/const';
 import { AuthorizationStatus } from '../const/const-api';
@@ -13,7 +13,7 @@ import NotFoundScreen from '../not-found-screen/not-found-screen';
 
 function App(): JSX.Element {
   const dispatch = useAppDispatch();
-  dispatch(getPoints());
+  dispatch(getOffers());
   dispatch(requireAuthorization(AuthorizationStatus.Auth));
   const authorizationStatus = useAppSelector((state) => state.authorizationStatus);
   const isAuth = authorizationStatus === AuthorizationStatus.Auth;
@@ -35,7 +35,7 @@ function App(): JSX.Element {
           <Route
             path={AppRoute.Offer}
             element={
-              <OffersScreen isAuth={isAuth}/>
+              <OffersScreen isAuth={isAuth} />
             }
           />
           <Route
@@ -44,7 +44,7 @@ function App(): JSX.Element {
               <PrivateRoute
                 isAuth={isAuth}
               >
-                <FavouritesScreen/>
+                <FavouritesScreen />
               </PrivateRoute>
             }
           />

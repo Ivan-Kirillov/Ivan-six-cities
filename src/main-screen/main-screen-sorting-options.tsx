@@ -1,11 +1,11 @@
 import { useState } from 'react';
-import { changePointsOrder } from '../store/action';
+import { changeOffersOrder } from '../store/action';
 import { useAppDispatch, useAppSelector } from '../hooks';
-import { OPTION_CLASS_ACTIVE, options, DEFAULT_OPTION_NAME} from '../const/const-main';
+import { OPTION_CLASS_ACTIVE, options, DEFAULT_OPTION_NAME } from '../const/const-main';
 import classNames from 'classnames';
 
 function MainScreenSortingOptions(): JSX.Element {
-  const points = useAppSelector((state) => state.points);
+  const offers = useAppSelector((state) => state.offers);
   const dispatch = useAppDispatch();
   const [currentOptionName, setCurrentOptionName] = useState<string>(DEFAULT_OPTION_NAME);
   return (
@@ -23,7 +23,7 @@ function MainScreenSortingOptions(): JSX.Element {
             className={classNames('places__option', (currentOption.label === currentOptionName) && OPTION_CLASS_ACTIVE)}
             tabIndex={0}
             onClick={() => {
-              dispatch(changePointsOrder(currentOption.sort(points)));
+              dispatch(changeOffersOrder(currentOption.sort(offers)));
               setCurrentOptionName(currentOption.label);
             }}
           >

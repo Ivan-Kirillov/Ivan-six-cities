@@ -6,7 +6,7 @@ import MainScreenHeaders from './main-screen-headers';
 import Header from '../header/header';
 
 function MainScreen(): JSX.Element {
-  const points = useAppSelector((state) => state.points);
+  const offers = useAppSelector((state) => state.offers);
   return (
     <div className="page page--gray page--main">
       <Helmet>
@@ -16,10 +16,10 @@ function MainScreen(): JSX.Element {
       <main className="page__main page__main--index">
         <h1 className="visually-hidden">Cities</h1>
         <div className="tabs">
-          <MainScreenHeaders/>
+          <MainScreenHeaders />
         </div>
         <div className="cities">
-          {points.length ? <MainScreenCities /> : <MainScreenEmptyCities />}
+          {offers.length ? <MainScreenCities /> : <MainScreenEmptyCities />}
         </div>
       </main>
     </div>

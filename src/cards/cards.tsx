@@ -1,9 +1,9 @@
 import { MouseEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { AppRoute } from '../const/const';
-import type { TCity, IPointsContainer } from '../types/types-mock';
+import type { TCity, IOffersContainer } from '../types/types-mock';
 import { useAppDispatch } from '../hooks';
-import { getSelectedPoint } from '../store/action';
+import { getHoverOffer } from '../store/action';
 
 type TCardsProps = {
   className: string;
@@ -11,11 +11,11 @@ type TCardsProps = {
   maxOffers?: number;
 };
 
-function Cards({ points, className, maxOffers, currentCity }: TCardsProps & IPointsContainer): JSX.Element {
+function Cards({ offers, className, maxOffers, currentCity }: TCardsProps & IOffersContainer): JSX.Element {
   const dispatch = useAppDispatch();
-  const onListItemHover = (pointId: string) => {
-    const currentPoint = points.find((point) => point.id === pointId);
-    dispatch(getSelectedPoint(currentPoint));
+  const onListItemHover = (offerId: string) => {
+    const currentOffer = offers.find((offer) => offer.id === offerId);
+    dispatch(getHoverOffer(currentOffer));
   };
 
   const handleListItemHover = (event: MouseEvent<HTMLLIElement>) => {
@@ -23,18 +23,18 @@ function Cards({ points, className, maxOffers, currentCity }: TCardsProps & IPoi
     onListItemHover(event.currentTarget.id);
   };
 
-  const currentPoints = points.filter((point) => point.city.name === currentCity?.name).map((point) => point);
-  const maxOffersCount = maxOffers ? maxOffers : (currentPoints.length);
+  const currentOffers = offers.filter((offer) => offer.city.name === currentCity?.name).map((offer) => offer);
+  const maxOffersCount = maxOffers ? maxOffers : (currentOffers.length);
 
   return (
     <>
-      {currentPoints.map((point, index) => (
-        index < maxOffersCount && point !== undefined &&
+      {currentOffers.map((offer, index) => (
+        index < maxOffersCount && offer !== undefined &&
         <article
-          key={point.id}
+          key={offer.id}
           className={`${className}__card place-card`}
           onMouseEnter={handleListItemHover}
-          id={point.id}
+          id={offer.id}
         >
           <div className="place-card__mark">
             <span>Premium</span>
@@ -43,7 +43,7 @@ function Cards({ points, className, maxOffers, currentCity }: TCardsProps & IPoi
             <Link to={AppRoute.Offer}>
               <img
                 className="place-card__image"
-                src={point.previewImage}
+                src={offer.previewImage}
                 width={260}
                 height={200}
                 alt="Place image"
@@ -53,7 +53,7 @@ function Cards({ points, className, maxOffers, currentCity }: TCardsProps & IPoi
           <div className="place-card__info">
             <div className="place-card__price-wrapper">
               <div className="place-card__price">
-                <b className="place-card__price-value">€{point?.price}</b>
+                <b className="place-card__price-value">€{offer?.price}</b>
                 <span className="place-card__price-text">/&nbsp;night</span>
               </div>
               <button
@@ -77,9 +77,9 @@ function Cards({ points, className, maxOffers, currentCity }: TCardsProps & IPoi
               </div>
             </div>
             <h2 className="place-card__name">
-              <Link to={AppRoute.Offer}>{point?.title}</Link>
+              <Link to={AppRoute.Offer}>{offer?.title}</Link>
             </h2>
-            <p className="place-card__type">{point?.type}</p>
+            <p className="place-card__type">{offer?.type}</p>
           </div>
         </article>
       )

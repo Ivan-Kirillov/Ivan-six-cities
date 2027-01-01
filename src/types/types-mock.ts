@@ -9,7 +9,7 @@ export type TCity = {
   location: TLocation;
 }
 
-export type TPoint = {
+export type TOffer = {
   id: string;
   title: string;
   type: string;
@@ -24,16 +24,16 @@ export type TPoint = {
   bedrooms: number;
   goods: string[];
   host: {
-  name: string;
-  avatarUrl: string;
-  isPro: boolean;
+    name: string;
+    avatarUrl: string;
+    isPro: boolean;
   };
   images: string[];
   maxAdults: number;
 }
 
-export interface IPointsContainer {
-  points: TPoint[];
+export interface IOffersContainer {
+  offers: TOffer[];
 }
 
 export interface IReview {

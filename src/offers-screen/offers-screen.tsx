@@ -8,7 +8,7 @@ import OffersScreenForm from './offers-screen-form';
 import Cards from '../cards/cards';
 import OfferScreenReviewsList from './offer-screen-reviews-list';
 import Map from '../map/map';
-import { getPoint } from '../store/action';
+import { getPickedOffer } from '../store/action';
 
 type TOffersProps = {
   isAuth: boolean;
@@ -16,11 +16,11 @@ type TOffersProps = {
 
 function OffersScreen({ isAuth }: TOffersProps): JSX.Element {
   const currentCity = useAppSelector((state) => state.currentCity);
-  const points = useAppSelector((state) => state.points);
+  const offers = useAppSelector((state) => state.offers);
 
   const dispatch = useAppDispatch();
-  dispatch(getPoint());
-  const pickedPoint = useAppSelector((state) => state.point);
+  dispatch(getPickedOffer());
+  const pickedOffer = useAppSelector((state) => state.pickedOffer);
   return (
     <div className="page">
       <Helmet>
@@ -31,7 +31,7 @@ function OffersScreen({ isAuth }: TOffersProps): JSX.Element {
         <section className="offer">
           <div className="offer__gallery-container container">
             <div className="offer__gallery">
-              {pickedPoint?.images.map((image) => (
+              {pickedOffer?.images.map((image) => (
                 <div key={image} className="offer__image-wrapper">
                   <img
                     className="offer__image"
@@ -44,15 +44,15 @@ function OffersScreen({ isAuth }: TOffersProps): JSX.Element {
           </div>
           <div className="offer__container container">
             <div className="offer__wrapper">
-              { pickedPoint?.isPremium &&
-              <div className="offer__mark">
-                <span>Premium</span>
-              </div> }
+              {pickedOffer?.isPremium &&
+                <div className="offer__mark">
+                  <span>Premium</span>
+                </div>}
               <div className="offer__name-wrapper">
                 <h1 className="offer__name">
-                  {pickedPoint?.title}
+                  {pickedOffer?.title}
                 </h1>
-                <button className={classNames('offer__bookmark-button', 'button', pickedPoint?.isFavorite && 'offer__bookmark-button--active')} type="button">
+                <button className={classNames('offer__bookmark-button', 'button', pickedOffer?.isFavorite && 'offer__bookmark-button--active')} type="button">
                   <svg className="offer__bookmark-icon" width={31} height={33}>
                     <use xlinkHref="#icon-bookmark" />
                   </svg>
@@ -64,15 +64,15 @@ function OffersScreen({ isAuth }: TOffersProps): JSX.Element {
                   <span style={{ width: '80%' }} />
                   <span className="visually-hidden">Rating</span>
                 </div>
-                <span className="offer__rating-value rating__value">{pickedPoint?.rating}</span>
+                <span className="offer__rating-value rating__value">{pickedOffer?.rating}</span>
               </div>
               <ul className="offer__features">
-                <li className="offer__feature offer__feature--entire">{pickedPoint?.type}</li>
+                <li className="offer__feature offer__feature--entire">{pickedOffer?.type}</li>
                 <li className="offer__feature offer__feature--bedrooms">
-                  {pickedPoint?.bedrooms} Bedrooms
+                  {pickedOffer?.bedrooms} Bedrooms
                 </li>
                 <li className="offer__feature offer__feature--adults">
-                  Max {pickedPoint?.maxAdults} adults
+                  Max {pickedOffer?.maxAdults} adults
                 </li>
               </ul>
               <div className="offer__price">
@@ -82,7 +82,7 @@ function OffersScreen({ isAuth }: TOffersProps): JSX.Element {
               <div className="offer__inside">
                 <h2 className="offer__inside-title">What&apos;s inside</h2>
                 <ul className="offer__inside-list">
-                  {pickedPoint?.goods.map((value) => (
+                  {pickedOffer?.goods.map((value) => (
                     <li key={value} className="offer__inside-item">{value}</li>
                   ))}
                 </ul>
@@ -93,30 +93,30 @@ function OffersScreen({ isAuth }: TOffersProps): JSX.Element {
                   <div className="offer__avatar-wrapper offer__avatar-wrapper--pro user__avatar-wrapper">
                     <img
                       className="offer__avatar user__avatar"
-                      src={pickedPoint?.host.avatarUrl}
+                      src={pickedOffer?.host.avatarUrl}
                       width={74}
                       height={74}
                       alt="Host avatar"
                     />
                   </div>
-                  <span className="offer__user-name">{pickedPoint?.host.name}</span>
-                  <span className="offer__user-status">{pickedPoint?.host.isPro && 'Pro'}</span>
+                  <span className="offer__user-name">{pickedOffer?.host.name}</span>
+                  <span className="offer__user-status">{pickedOffer?.host.isPro && 'Pro'}</span>
                 </div>
                 <div className="offer__description">
                   <p className="offer__text">
-                    {pickedPoint?.description}
+                    {pickedOffer?.description}
                   </p>
                 </div>
               </div>
               <section className="offer__reviews reviews">
-                <OfferScreenReviewsList/>
+                <OfferScreenReviewsList />
                 {isAuth && <OffersScreenForm />}
               </section>
             </div>
           </div>
           <Map
             currentCity={currentCity}
-            points={points}
+            offers={offers}
             className={OFFERS_PAGE_MAP}
           />
         </section>
@@ -127,7 +127,7 @@ function OffersScreen({ isAuth }: TOffersProps): JSX.Element {
             </h2>
             <div className="near-places__list places__list">
               <Cards
-                points={points}
+                offers={offers}
                 currentCity={currentCity}
                 className={OFFERS_CARDS_CLASSNAME}
                 maxOffers={MAX_NEAR_OFFERS}

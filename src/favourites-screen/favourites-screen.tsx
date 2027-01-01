@@ -3,9 +3,9 @@ import FavoritesScreenFull from './favorites-screen-full';
 import FavouritesScreenEmpty from './favourites-screen-empty';
 
 function FavouritesScreen(): JSX.Element {
-  const points = useAppSelector((state) => state.points);
-  const favoritePoints = points.filter((point) => point.isFavorite);
-  const FavoriteComponent = points.length ? <FavoritesScreenFull favoritePoints={favoritePoints}/> : <FavouritesScreenEmpty />;
+  const offers = useAppSelector((state) => state.offers);
+  const favoriteOffers = offers.filter((offer) => offer.isFavorite);
+  const FavoriteComponent = offers.length ? <FavoritesScreenFull favoriteOffers={favoriteOffers} /> : <FavouritesScreenEmpty />;
   return (
     FavoriteComponent
   );

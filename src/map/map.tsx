@@ -3,14 +3,14 @@ import leaflet from 'leaflet';
 import { Icon, LayerGroup } from 'leaflet';
 import useMap from '../hooks/use-map';
 import { URL_MARKER_DEFAULT, URL_MARKER_CURRENT } from '../const/const-map';
-import type { TPoint, IPointsContainer, TCity } from '../types/types-mock';
+import type { TOffer, IOffersContainer, TCity } from '../types/types-mock';
 import 'leaflet/dist/leaflet.css';
 import { useAppSelector } from '../hooks';
 
 type MapProps = {
   className: string;
   currentCity: TCity | undefined;
-} & IPointsContainer;
+} & IOffersContainer;
 
 const defaultCustomIcon = new Icon({
   iconUrl: URL_MARKER_DEFAULT,
@@ -24,8 +24,8 @@ const currentCustomIcon = new Icon({
   iconAnchor: [20, 40]
 });
 
-function Map({ currentCity, points, className }: MapProps): JSX.Element {
-  const selectedPoint = useAppSelector((state)=> state.selectedPoint);
+function Map({ currentCity, offers, className }: MapProps): JSX.Element {
+  const hoverOffer = useAppSelector((state) => state.hoverOffer);
   const mapContainerRef = useRef<HTMLDivElement>(null);
   const map = useMap(mapContainerRef, currentCity);
   const markerLayer = useRef<LayerGroup>(leaflet.layerGroup());
@@ -35,25 +35,25 @@ function Map({ currentCity, points, className }: MapProps): JSX.Element {
       markerLayer.current.addTo(map);
       markerLayer.current.clearLayers();
     }
-  }, [currentCity, selectedPoint, map, markerLayer, points]);
+  }, [currentCity, hoverOffer, map, markerLayer, offers]);
 
   useEffect(() => {
     if (map) {
-      const currentPoints: (TPoint | undefined)[] = points.filter((point) =>
-        point.city.name === currentCity?.name
+      const currentOffers: (TOffer | undefined)[] = offers.filter((offer) =>
+        offer.city.name === currentCity?.name
       );
-      currentPoints.forEach((point) => {
+      currentOffers.forEach((offer) => {
         leaflet.marker({
-          lat: point?.location.latitude || 0,
-          lng: point?.location.longitude || 0
+          lat: offer?.location.latitude || 0,
+          lng: offer?.location.longitude || 0
         }, {
-          icon: (selectedPoint !== undefined && point?.title === selectedPoint.title)
+          icon: (hoverOffer !== undefined && offer?.title === hoverOffer.title)
             ? currentCustomIcon
             : defaultCustomIcon
         }).addTo(markerLayer.current);
       });
     }
-  }, [map, points, selectedPoint, currentCity, markerLayer]);
+  }, [map, offers, hoverOffer, currentCity, markerLayer]);
 
   return <section className={className} ref={mapContainerRef}></section>;
 }

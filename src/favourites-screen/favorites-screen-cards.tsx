@@ -1,21 +1,21 @@
 import { Link } from 'react-router-dom';
 import { AppRoute } from '../const/const';
-import type { IPointsContainer } from '../types/types-mock';
+import type { IOffersContainer } from '../types/types-mock';
 
-function FavoritesScreenCards({ points }: IPointsContainer): JSX.Element {
+function FavoritesScreenCards({ offers }: IOffersContainer): JSX.Element {
   return (
     <div className="favorites__places">
-      {points.filter((point) => point.isFavorite).map((point) => (
-        <article key={point.id} className="favorites__card place-card">
+      {offers.filter((offer) => offer.isFavorite).map((offer) => (
+        <article key={offer.id} className="favorites__card place-card">
           <div className="favorites__image-wrapper place-card__image-wrapper">
             <Link to={AppRoute.Offer}>
-              <img className="place-card__image" src={point.previewImage} width="150" height="110" alt="Place image" />
+              <img className="place-card__image" src={offer.previewImage} width="150" height="110" alt="Place image" />
             </Link>
           </div>
           <div className="favorites__card-info place-card__info">
             <div className="place-card__price-wrapper">
               <div className="place-card__price">
-                <b className="place-card__price-value">&euro;{point.price}</b>
+                <b className="place-card__price-value">&euro;{offer.price}</b>
                 <span className="place-card__price-text">&#47;&nbsp;night</span>
               </div>
               <button className="place-card__bookmark-button place-card__bookmark-button--active button" type="button">
@@ -32,9 +32,9 @@ function FavoritesScreenCards({ points }: IPointsContainer): JSX.Element {
               </div>
             </div>
             <h2 className="place-card__name">
-              <Link to={AppRoute.Offer}>{point.title}</Link>
+              <Link to={AppRoute.Offer}>{offer.title}</Link>
             </h2>
-            <p className="place-card__type">{point.type}</p>
+            <p className="place-card__type">{offer.type}</p>
           </div>
         </article>
       )

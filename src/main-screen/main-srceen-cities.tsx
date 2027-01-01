@@ -8,9 +8,9 @@ import MainScreenSortingOptions from './main-screen-sorting-options';
 
 function MainScreenCities(): JSX.Element {
   const currentCity = useAppSelector((state) => state.currentCity);
-  const points = useAppSelector((state) => state.points);
-  const currentPoints = points.filter((point) => point.city.name === currentCity?.name);
-  const offersCount = currentPoints.length;
+  const offers = useAppSelector((state) => state.offers);
+  const currentOffers = offers.filter((offer) => offer.city.name === currentCity?.name);
+  const offersCount = currentOffers.length;
 
   return (
     <div className="cities__places-container container">
@@ -21,7 +21,7 @@ function MainScreenCities(): JSX.Element {
         <div className="cities__places-list places__list tabs__content">
           <div className="cities__places-list places__list tabs__content">
             <Cards
-              points={points}
+              offers={offers}
               currentCity={currentCity}
               className={MAIN_CARDS_CLASSNAME}
             />
@@ -31,7 +31,7 @@ function MainScreenCities(): JSX.Element {
       <div className="cities__right-section">
         <Map
           currentCity={currentCity}
-          points={points}
+          offers={offers}
           className={MAIN_PAGE_MAP}
         />
       </div>

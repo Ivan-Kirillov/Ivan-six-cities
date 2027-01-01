@@ -7,8 +7,8 @@ type HeaderProps = {
 }
 
 function Header({ isLoginPage = false, isAuth = true }: HeaderProps): JSX.Element {
-  const points = useAppSelector((state) => state.points);
-  const favoritePoints = points.filter((point) => point.isFavorite);
+  const offers = useAppSelector((state) => state.offers);
+  const favoriteOffers = offers.filter((offer) => offer.isFavorite);
   return (
     <header className="header">
       <div className="container">
@@ -27,7 +27,7 @@ function Header({ isLoginPage = false, isAuth = true }: HeaderProps): JSX.Elemen
                         <div className="header__avatar-wrapper user__avatar-wrapper">
                         </div>
                         <span className="header__user-name user__name">Oliver.conner@gmail.com</span>
-                        <span className="header__favorite-count">{favoritePoints.length}</span>
+                        <span className="header__favorite-count">{favoriteOffers.length}</span>
                       </Link>
                     </li>
                     <li className="header__nav-item">

@@ -1,39 +1,39 @@
 import { Helmet } from 'react-helmet-async';
 import Header from '../header/header';
 import FavoritesScreenCards from './favorites-screen-cards';
-import { TPoint } from '../types/types-mock';
+import { TOffer } from '../types/types-mock';
 
 type TFavoritesScreenFullProps = {
-  favoritePoints: TPoint[];
+  favoriteOffers: TOffer[];
 }
 
-function FavoritesScreenFull({favoritePoints}: TFavoritesScreenFullProps): JSX.Element {
-  const favoriteCities = favoritePoints.map((point) => point.city.name);
-  const currentFavoritePoints = (favoriteCity: string) => favoritePoints.filter((point) => point.city.name === favoriteCity);
+function FavoritesScreenFull({ favoriteOffers }: TFavoritesScreenFullProps): JSX.Element {
+  const favoriteCities = favoriteOffers.map((offer) => offer.city.name);
+  const currentFavoriteOffers = (favoriteCity: string) => favoriteOffers.filter((offer) => offer.city.name === favoriteCity);
   return (
     <div className="page">
       <Helmet>
         <title>Шесть городов. Избранные предложения</title>
       </Helmet>
-      <Header/>
+      <Header />
       <main className="page__main page__main--favorites">
         <div className="page__favorites-container container">
           <section className="favorites">
             <h1 className="favorites__title">Saved listing</h1>
             <ul className="favorites__list">
               {favoriteCities.map((favoriteCity) =>
-                (
-                  <li key={favoriteCity} className="favorites__locations-items">
-                    <div className="favorites__locations locations locations--current">
-                      <div className="locations__item">
-                        <a className="locations__item-link" href="#">
-                          <span>{favoriteCity}</span>
-                        </a>
-                      </div>
+              (
+                <li key={favoriteCity} className="favorites__locations-items">
+                  <div className="favorites__locations locations locations--current">
+                    <div className="locations__item">
+                      <a className="locations__item-link" href="#">
+                        <span>{favoriteCity}</span>
+                      </a>
                     </div>
-                    <FavoritesScreenCards points={currentFavoritePoints(favoriteCity)} />
-                  </li>
-                ))}
+                  </div>
+                  <FavoritesScreenCards offers={currentFavoriteOffers(favoriteCity)} />
+                </li>
+              ))}
             </ul>
           </section>
         </div>
