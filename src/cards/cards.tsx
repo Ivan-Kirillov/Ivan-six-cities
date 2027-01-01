@@ -2,15 +2,22 @@ import { MouseEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { AppRoute } from '../const/const';
 import type { TCity, IPointsContainer } from '../types/types-mock';
+import { useAppDispatch } from '../hooks';
+import { getSelectedPoint } from '../store/action';
 
 type TCardsProps = {
-  onListItemHover: (listItemName: string) => void;
   className: string;
   currentCity: TCity | undefined;
   maxOffers?: number;
 };
 
-function Cards({ points, className, maxOffers, currentCity, isOfferScreen = false }: TCardsProps & IPointsContainer): JSX.Element {
+function Cards({ points, className, maxOffers, currentCity }: TCardsProps & IPointsContainer): JSX.Element {
+  const dispatch = useAppDispatch();
+  const onListItemHover = (pointId: string) => {
+    const currentPoint = points.find((point) => point.id === pointId);
+    dispatch(getSelectedPoint(currentPoint));
+  };
+
   const handleListItemHover = (event: MouseEvent<HTMLLIElement>) => {
     event.preventDefault();
     onListItemHover(event.currentTarget.id);

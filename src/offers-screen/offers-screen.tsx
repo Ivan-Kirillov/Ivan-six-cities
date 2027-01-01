@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import classNames from 'classnames';
 import { useAppDispatch, useAppSelector } from '../hooks';
@@ -9,7 +8,6 @@ import OffersScreenForm from './offers-screen-form';
 import Cards from '../cards/cards';
 import OfferScreenReviewsList from './offer-screen-reviews-list';
 import Map from '../map/map';
-import type { TPoint } from '../types/types-mock';
 import { getPoint } from '../store/action';
 
 type TOffersProps = {
