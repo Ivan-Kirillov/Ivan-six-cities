@@ -2,18 +2,21 @@ import { MouseEvent } from 'react';
 import { Link } from 'react-router-dom';
 import classNames from 'classnames';
 import { AppRoute, CARD_BUTTON_ACTIVE } from '../const/const';
-import type { TCity, IOffersContainer, TOffer } from '../types/types-mock';
-import { useAppDispatch } from '../hooks';
+import { useAppDispatch, useAppSelector } from '../hooks';
 import { getHoverOffer, getPickedOffer, updateOffers } from '../store/action';
+import { getRating } from '../utils/utls';
+import type { TCity, IOffersContainer, TOffer } from '../types/types-mock';
 
 type TCardsProps = {
   className: string;
   currentCity: TCity | undefined;
   maxOffers?: number;
+  isOfferScreen?: boolean;
 };
 
-function Cards({ offers, className, maxOffers, currentCity }: TCardsProps & IOffersContainer): JSX.Element {
+function Cards({ offers, className, maxOffers, currentCity, isOfferScreen = false }: TCardsProps & IOffersContainer): JSX.Element {
   const dispatch = useAppDispatch();
+  const pickedOffer = useAppSelector((state) => state.pickedOffer) as TOffer;
 
   const onListItemHover = (offerId: string) => {
     const currentOffer = offers.find((offer) => offer.id === offerId);
@@ -38,11 +41,14 @@ function Cards({ offers, className, maxOffers, currentCity }: TCardsProps & IOff
   const onButtonClick = (offerId: string) => {
     const currentOffer = {...offers.find((offer) => offer.id === offerId)} as TOffer;
     const currentOfferIndex = offers.findIndex((offer) => offer.id === offerId);
-
     if (currentOffer) {
       currentOffer.isFavorite = !currentOffer.isFavorite;
       const newOffers = [...offers];
       newOffers[currentOfferIndex] = {...currentOffer};
+      const isLosePickedOffer = newOffers.some((newOffer: TOffer) => newOffer.id !== pickedOffer.id);
+      if (isLosePickedOffer && isOfferScreen) {
+        newOffers.push(pickedOffer);
+      }
       dispatch(updateOffers(newOffers));
     }
   };
@@ -66,9 +72,10 @@ function Cards({ offers, className, maxOffers, currentCity }: TCardsProps & IOff
           onClick={handleListItemCLick}
           id={offer.id}
         >
+          {offer.isPremium &&
           <div className="place-card__mark">
             <span>Premium</span>
-          </div>
+          </div> }
           <div className={`${className}__image-wrapper place-card__image-wrapper`}>
             <Link to={AppRoute.Offer}>
               <img
@@ -104,7 +111,7 @@ function Cards({ offers, className, maxOffers, currentCity }: TCardsProps & IOff
             </div>
             <div className="place-card__rating rating">
               <div className="place-card__stars rating__stars">
-                <span style={{ width: '100%' }} />
+                <span style={{ width: `${getRating(offer.rating)}%` }} />
                 <span className="visually-hidden">Rating</span>
               </div>
             </div>

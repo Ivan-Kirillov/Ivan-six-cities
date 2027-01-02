@@ -1,11 +1,8 @@
 import { getDateMonthYear, getRating } from '../utils/utls';
-import { useAppDispatch, useAppSelector } from '../hooks';
-import { getReviews } from '../store/action';
+import type { IReviews } from '../types/types-mock';
 
-function OfferScreenReviewsList(): JSX.Element {
-  const dispatch = useAppDispatch();
-  dispatch(getReviews());
-  const reviews = useAppSelector((state) => state.reviews);
+function OfferScreenReviewsList({reviews}: IReviews): JSX.Element {
+
   return (
     <ul className="reviews__list">
       <h2 className="reviews__title">
